@@ -3,11 +3,11 @@ set -euo pipefail
 python -m pip install --quiet edge-tts
 mkdir -p public out
 
-# Bangladesh Bengali female neural voice; slower pacing for documentary narration.
+# Neutral US English neural narration for a global history-documentary audience.
 python -m edge_tts \
-  --voice bn-BD-NabanitaNeural \
-  --rate=-8% \
-  --pitch=-2Hz \
+  --voice en-US-GuyNeural \
+  --rate=-6% \
+  --pitch=-1Hz \
   --file content/full-video-narration.txt \
   --write-media public/narration.mp3
 
