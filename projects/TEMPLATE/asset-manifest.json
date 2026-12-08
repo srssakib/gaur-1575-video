@@ -1,0 +1,15 @@
+{
+  "project_id": "replace-this",
+  "assets": [
+    {
+      "id": "asset-01",
+      "path": "",
+      "type": "original-svg",
+      "origin_url": null,
+      "creator": "Peculiar Artefact",
+      "license": "original",
+      "attribution_required": false,
+      "used_in_scenes": []
+    }
+  ]
+}
