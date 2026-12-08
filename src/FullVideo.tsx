@@ -13,7 +13,7 @@ const scenes = [
   {title:'THE HULL BEGINS TO FAIL',sub:'The pressure is stronger than the ship.',chapter:'06 / THE CRUSH',kind:'crush'},
   {title:'ABANDON SHIP',sub:'October 27, 1915 — The crew steps onto the ice.',chapter:'07 / NO TURNING BACK',kind:'abandon'},
   {title:'THE SHIP GOES UNDER',sub:'November 21, 1915 — Endurance disappears.',chapter:'08 / THE SINKING',kind:'sinking'},
-  {title:'PATience CAMP',sub:'Their only hope is to drift with the ice.',chapter:'09 / THE LONG WAIT',kind:'camp'},
+  {title:'PATIENCE CAMP',sub:'Their only hope is to drift with the ice.',chapter:'09 / THE LONG WAIT',kind:'camp'},
   {title:'THREE BOATS. ONE CHANCE.',sub:'The ice breaks. The crew launches into open water.',chapter:'10 / THE ESCAPE',kind:'boats'},
   {title:'ELEPHANT ISLAND',sub:'497 days since the crew last stood on land.',chapter:'11 / A PLACE TO WAIT',kind:'island'},
   {title:'800 MILES OF OPEN OCEAN',sub:'Six men sail the James Caird toward South Georgia.',chapter:'12 / THE JAMES CAIRD',kind:'caird'},
@@ -116,7 +116,7 @@ const Visual: React.FC<{kind:string;frame:number;progress:number}> = ({kind,fram
  return <svg viewBox="0 0 1920 1080" style={{width:'100%',height:'100%'}}><rect width="1920" height="1080" fill="#0b2531"/><StarField seed={9} drift={frame/100}/><circle cx="960" cy="520" r={220+Math.sin(frame/40)*16} fill="none" stroke={gold} strokeWidth="5"/><circle cx="960" cy="520" r="145" fill="none" stroke="#9bb8b4" strokeWidth="3"/><path d="M960 230V810 M670 520H1250" stroke="#9bb8b4" strokeWidth="3"/><text x="960" y="540" textAnchor="middle" fill="#e8d7b7" fontSize="42" letterSpacing="10">ENDURANCE</text></svg>;
 };
 
-export const AntikytheraFull: React.FC = () => {
+export const ShackletonFull: React.FC = () => {
  const frame=useCurrentFrame();
  const index=Math.min(scenes.length-1,Math.floor(frame/SCENE_FRAMES));
  const scene=scenes[index];
