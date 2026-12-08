@@ -1,23 +1,21 @@
-# Full Documentary — The Human Story Behind the Mahasthan Inscription
+# Antikythera Mechanism — Full Documentary
 
-**Format:** 16:9 landscape, 1920×1080, 30 fps, approximately 6 minutes 40 seconds.
-**Narrative approach:** suspense-led historical storytelling. Any imagined flood scene is explicitly described as a reconstruction, not a witnessed historical event.
+## Story premise
+A corroded lump recovered from a 2,000-year-old shipwreck turns out to be an intricate hand-powered astronomical calculator. The story unfolds as a mystery: discovery, misidentification, imaging breakthroughs, what it calculated, and the unresolved question of why comparable complexity is not known again for roughly a millennium.
 
-## Central story
-A small, fragmentary Brahmi inscription from Mahasthan preserves evidence of an administrative response to distress. The documentary follows the human question behind the record: how did an ancient community prepare for crisis?
+## Verified facts and careful wording
+- Greek sponge divers discovered the wreck near Antikythera in 1900; recovery expeditions followed in 1900–1902.
+- The device is an ancient geared astronomical calculator, built around the second century BCE. It could model solar/lunar cycles and predict eclipses; reconstructions also address planetary positions and calendars.
+- Only a fraction survives, split into 82 fragments.
+- UCL research in 2021 proposed a reconstruction of the front display, including planetary cycles. Treat this as a research model, not an intact surviving face.
+- The device is often called the world's first analogue computer; clarify it was mechanical and hand-powered, not electronic.
+- The reason this level of complexity is not seen in surviving devices for about a millennium remains an open historical question. Do not claim that all ancient technology disappeared or that this was the only machine of its kind.
 
-## Evidence and caution
-- UNESCO describes the fortified urban centre at Mahasthan as developing around the 4th–3rd century BCE, with the Brahmi inscription indicating assistance to people during calamity. Mahasthan is on UNESCO's Tentative List, not the inscribed World Heritage List.
-- Banglapedia describes the inscription as a fragmentary record in Prakrit and Brahmi, palaeographically dated to around the 3rd century BCE. It mentions provisions including oil, paddy, and small coins, with different scholarly interpretations.
-- The Indian Museum record says the fragment was discovered in 1931 by local resident Baru Fakir and describes the storehouse and emergency provisions.
-- Interpretations differ on the precise crisis and whether the provisions were a loan or another form of assistance. The narration deliberately distinguishes the inscription's contents from scholarly interpretation.
+## Primary and authoritative sources
+- Woods Hole Oceanographic Institution: https://www.whoi.edu/ocean-learning-hub/ocean-topics/ocean-human-lives/underwater-archaeology/antikythera-shipwreck/
+- UCL research summary: https://www.ucl.ac.uk/news/2021/mar/experts-recreate-mechanical-cosmos-worlds-first-computer
+- Nature Astronomy review: https://www.nature.com/articles/s41550-017-0347-2
+- Antikythera Mechanism Research Project: https://www.antikythera-mechanism.gr/project/overview
 
-## Sources
-1. UNESCO World Heritage Centre, Cultural Landscape of Mahasthan and Karatoya River: https://whc.unesco.org/en/tentativelists/6671/
-2. Banglapedia, Mahasthan Brahmi Inscription: https://en.banglapedia.org/index.php?title=Mahasthan_Brahmi_Inscription
-3. Indian Museum, Mahasthangarh Fragmentary Stone Plaque Inscription: https://museumsofindia.gov.in/repository/record/im_kol-A19720-10417
-
-## Production notes
-- Original vector-style scenes; no unlicensed stock footage or music.
-- Bangla narration generated with Edge TTS voice bn-BD-PradeepNeural. This is an online, free-to-use workflow subject to service availability and provider terms.
-- The video is not automatically uploaded to YouTube.
+## Storytelling and visual direction
+Open with the diver discovering a mysterious human-shaped object, then reveal it is a shipwreck. Delay the identity of the bronze lump until the first act. Build curiosity with close-ups of corroded fragments, X-ray-like reveals, interlocking gear animation, moving Sun/Moon/planet indicators, and an unresolved final question. No invented dialogue presented as fact. Any cinematic reconstruction must be visually labelled as reconstruction.
