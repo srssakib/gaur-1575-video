@@ -44,8 +44,8 @@ const Ship: React.FC<{x:number;y:number;scale:number;tilt:number;broken?:boolean
 </g>;
 
 const Visual: React.FC<{kind:string;frame:number;progress:number}> = ({kind,frame,progress}) => {
- const bob=Math.sin(frame/37)*15, sway=Math.sin(frame/70)*7, zoom=1+progress*.08;
- const ice='#c9e0df', gold='#d5ad72', navy='#071923';
+ const bob=Math.sin(frame/37)*15, sway=Math.sin(frame/70)*7;
+ const gold='#d5ad72';
  if(kind==='storm'||kind==='ship'||kind==='sinking'||kind==='yelcho'){
    return <svg viewBox="0 0 1920 1080" preserveAspectRatio="xMidYMid slice" style={{width:'100%',height:'100%'}}>
     <defs><linearGradient id="sea" x2="0" y2="1"><stop stopColor="#183946"/><stop offset=".55" stopColor="#0b202b"/><stop offset="1" stopColor="#020b11"/></linearGradient><radialGradient id="glow"><stop stopColor="#c6d7d1" stopOpacity=".5"/><stop offset="1" stopColor="#c6d7d1" stopOpacity="0"/></radialGradient></defs>
@@ -124,8 +124,9 @@ export const ShackletonFull: React.FC = () => {
  const progress=local/SCENE_FRAMES;
  const fade=interpolate(local,[0,36,SCENE_FRAMES-40,SCENE_FRAMES],[0,1,1,0],{extrapolateLeft:'clamp',extrapolateRight:'clamp'});
  const rise=interpolate(local,[0,55],[48,0],{extrapolateRight:'clamp'});
+ const cameraScale=interpolate(progress,[0,1],[1,1.075]);
  return <AbsoluteFill style={{background:'#06131c',color:'#f4f0e7',fontFamily:'Noto Sans, Arial, sans-serif'}}>
-  <AbsoluteFill><Visual kind={scene.kind} frame={frame} progress={progress}/></AbsoluteFill>
+  <AbsoluteFill style={{transform:`scale(${cameraScale}) translateY(${Math.sin(progress*Math.PI)*-12}px)`}}><Visual kind={scene.kind} frame={frame} progress={progress}/></AbsoluteFill>
   <AbsoluteFill style={{background:'linear-gradient(180deg,rgba(3,13,20,.12) 0%,rgba(3,13,20,.08) 38%,rgba(3,13,20,.84) 100%)'}}/>
   <div style={{position:'absolute',top:54,left:92,right:92,display:'flex',justifyContent:'space-between',alignItems:'center',opacity:.9}}>
    <div style={{fontSize:24,letterSpacing:7,fontWeight:700}}>PECULIAR ARTEFACT</div>
