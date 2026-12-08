@@ -3,7 +3,8 @@
   "version": "1.0.0",
   "private": true,
   "scripts": {
-    "render": "remotion render src/index.ts MahasthangarhShort out/mahasthangarh-short.mp4 --codec=h264 --audio-codec=aac"
+    "render": "remotion render src/index.ts AntikytheraFull out/antikythera-full-documentary.mp4 --codec=h264 --audio-codec=aac",
+    "render:full": "remotion render src/index.ts AntikytheraFull out/antikythera-full-documentary.mp4 --codec=h264 --audio-codec=aac"
   },
   "dependencies": {
     "@remotion/cli": "4.0.288",
