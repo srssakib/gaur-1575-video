@@ -36,7 +36,7 @@ jobs:
       - name: Generate full Bangla narration
         run: bash scripts/voice-full.sh
       - name: Render 16:9 full documentary
-        run: npx remotion render src/index.ts MahasthangarhFull out/mahasthangarh-full-documentary.mp4 --codec=h264 --audio-codec=aac
+        run: npx remotion render src/index.ts AntikytheraFull out/antikythera-full-documentary.mp4 --codec=h264 --audio-codec=aac
       - name: Verify MP4
         run: |
           test -s out/mahasthangarh-full-documentary.mp4
@@ -44,6 +44,6 @@ jobs:
       - name: Upload final MP4
         uses: actions/upload-artifact@v4
         with:
-          name: peculiar-artefact-full-documentary
+          name: peculiar-artefact-antikythera-full-documentary
           path: out/mahasthangarh-full-documentary.mp4
           retention-days: 7
