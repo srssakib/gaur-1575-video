@@ -1,0 +1,16 @@
+{
+  "project_id": "replace-this",
+  "render_runtime": "remotion",
+  "fps": 60,
+  "width": 1920,
+  "height": 1080,
+  "narration_file": "public/narration.mp3",
+  "music": {
+    "enabled": false,
+    "reason": "No verified licensed music asset supplied"
+  },
+  "subtitles": {
+    "enabled": true,
+    "language": "bn"
+  }
+}
