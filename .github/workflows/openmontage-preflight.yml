@@ -1,0 +1,60 @@
+name: OpenMontage source and skills preflight
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'AGENT_GUIDE.md'
+      - 'OPENMONTAGE_SETUP.md'
+      - 'scripts/bootstrap-openmontage.sh'
+      - '.github/workflows/openmontage-preflight.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  bootstrap-and-check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - name: Configure Git SHA-256 object format
+        run: git config --global init.defaultObjectFormat sha256
+      - name: Checkout project
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 1
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Install FFmpeg
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg
+      - name: Bootstrap pinned OpenMontage source and skills
+        run: bash scripts/bootstrap-openmontage.sh
+      - name: Install OpenMontage Python requirements
+        working-directory: vendor/OpenMontage
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -r requirements.txt
+      - name: Discover actual tools and provider support
+        working-directory: vendor/OpenMontage
+        run: |
+          python -c "from tools.tool_registry import registry; import json; registry.discover(); print(json.dumps(registry.support_envelope(), indent=2))" | tee ../../openmontage-support-envelope.json
+          python -c "from tools.tool_registry import registry; import json; registry.discover(); print(json.dumps(registry.provider_menu(), indent=2))" | tee ../../openmontage-provider-menu.json
+      - name: Run upstream contract tests
+        working-directory: vendor/OpenMontage
+        run: make test-contracts
+      - name: Upload pinned OpenMontage skills and capability reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: openmontage-source-and-skills-4b5c6d9
+          path: |
+            vendor/OpenMontage/
+            openmontage-support-envelope.json
+            openmontage-provider-menu.json
+          retention-days: 14
