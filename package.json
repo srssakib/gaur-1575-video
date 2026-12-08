@@ -3,8 +3,8 @@
   "version": "1.0.0",
   "private": true,
   "scripts": {
-    "render": "remotion render src/index.ts AntikytheraFull out/antikythera-full-documentary.mp4 --codec=h264 --audio-codec=aac",
-    "render:full": "remotion render src/index.ts AntikytheraFull out/antikythera-full-documentary.mp4 --codec=h264 --audio-codec=aac"
+    "render": "remotion render src/index.ts Shackleton15 out/shackleton-endurance-15min.mp4 --codec=h264 --audio-codec=aac --crf=17",
+    "render:full": "remotion render src/index.ts Shackleton15 out/shackleton-endurance-15min.mp4 --codec=h264 --audio-codec=aac --crf=17"
   },
   "dependencies": {
     "@remotion/cli": "4.0.288",
