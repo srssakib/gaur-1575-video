@@ -1,0 +1,17 @@
+{
+  "name": "gaur-1575-video",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "render": "remotion render src/index.ts MahasthangarhShort out/mahasthangarh-short.mp4 --codec=h264 --audio-codec=aac"
+  },
+  "dependencies": {
+    "@remotion/cli": "4.0.288",
+    "remotion": "4.0.288",
+    "react": "19.1.0",
+    "react-dom": "19.1.0"
+  },
+  "devDependencies": {
+    "typescript": "5.8.3"
+  }
+}
