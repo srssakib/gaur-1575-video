@@ -50,7 +50,7 @@ jobs:
       - name: Verify MP4
         run: |
           test -s out/antikythera-full-documentary.mp4
-          ffprobe -v error -show_entries format=duration,size:stream=r_frame_rate,width,height -of default=noprint_wrappers=1 out/antikythera-full-documentary.mp4
+          bash scripts/qa-video.sh out/antikythera-full-documentary.mp4
       - name: Upload final MP4
         uses: actions/upload-artifact@v4
         with:
