@@ -61,7 +61,7 @@ const Art: React.FC<{kind:number; progress:number}> = ({kind, progress}) => {
 
 export const AntikytheraFull: React.FC = () => {
   const frame = useCurrentFrame();
-  const fps = 30;
+  const fps = 60;
   const sceneFrames = 1200;
   const index = Math.min(scenes.length-1, Math.floor(frame/sceneFrames));
   const scene = scenes[index];
