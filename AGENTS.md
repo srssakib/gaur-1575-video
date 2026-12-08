@@ -1,7 +1,7 @@
 # Agent Instructions
 
-Read [AGENT_GUIDE.md](AGENT_GUIDE.md) and [PROJECT_CONTEXT.md](PROJECT_CONTEXT.md) first. Follow the selected manifest in `pipeline_defs/` and read the corresponding stage skill before acting.
+Read `AGENT_GUIDE.md` and `PROJECT_CONTEXT.md`. Follow `pipeline_defs/english-documentary.yaml` and its skills.
 
-Do not invent tools, credentials, media licenses, or completed renders. The current supported production path is research/script/storyboard by the active AI agent, original Remotion animation, online Edge TTS narration, FFmpeg validation, and GitHub Actions artifact delivery.
+All production output must be English: narration, subtitles, on-screen text, graphics, titles, metadata, documentation, and production artifacts. Do not create non-English content unless the owner explicitly changes this project-wide setting.
 
-For user-facing Claude instructions, see [CLAUDE.md](CLAUDE.md).
+Do not invent tools, credentials, media licenses, or completed renders. Supported path: active-agent research/storyboarding, Remotion animation, online Edge TTS, FFmpeg validation, and GitHub Actions artifacts.

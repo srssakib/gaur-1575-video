@@ -1,40 +1,21 @@
 project:
   name: peculiar-artefact
   channel: Peculiar Artefact
-  language: bn
+  language: en
+  audience: global-english
   budget_usd: 0
   auto_publish: false
-
 defaults:
-  long_form:
-    width: 1920
-    height: 1080
-    fps: 60
-    duration_min_seconds: 300
-    duration_max_seconds: 480
-  short:
-    width: 1080
-    height: 1920
-    fps: 30
-    duration_min_seconds: 35
-    duration_max_seconds: 60
-
+  long_form: {width: 1920, height: 1080, fps: 60, duration_min_seconds: 300, duration_max_seconds: 480}
+  short: {width: 1080, height: 1920, fps: 30, duration_min_seconds: 35, duration_max_seconds: 60}
 providers:
-  narration:
-    primary: edge-tts
-    voice: bn-BD-PradeepNeural
-    network_required: true
-  composition:
-    primary: remotion
-  encoding:
-    primary: ffmpeg
-  research:
-    mode: connected-agent-web-research
-    min_credible_sources: 2
-
+  narration: {primary: edge-tts, voice: en-US-GuyNeural, language: en-US, network_required: true}
+  composition: {primary: remotion}
+  encoding: {primary: ffmpeg}
+  research: {mode: connected-agent-web-research, min_credible_sources: 2}
 policy:
   paid_apis: false
   paid_assets: false
-  vidiq: false
   youtube_auto_upload: false
   require_verified_artifact: true
+  output_language: English

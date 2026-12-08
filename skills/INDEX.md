@@ -1,18 +1,16 @@
 # Skill Index
 
-## Pipeline
-- `pipelines/bangla-documentary/discover-director.md` — choose a compelling topic independently.
-- `pipelines/bangla-documentary/research-director.md` — source and fact-check.
-- `pipelines/bangla-documentary/story-director.md` — create a gripping narrative arc.
-- `pipelines/bangla-documentary/script-director.md` — write natural spoken Bangla.
-- `pipelines/bangla-documentary/storyboard-director.md` — map narration to animated scenes.
-- `pipelines/bangla-documentary/assets-director.md` — create and track legal assets.
-- `pipelines/bangla-documentary/compose-director.md` — build and render Remotion composition.
-- `pipelines/bangla-documentary/review-director.md` — inspect output and QA.
-- `pipelines/bangla-documentary/deliver-director.md` — report verified delivery.
+## English Documentary Pipeline
+- `pipelines/english-documentary/discover-director.md` — topic discovery.
+- `pipelines/english-documentary/research-director.md` — sourcing and fact-checking.
+- `pipelines/english-documentary/story-director.md` — narrative arc.
+- `pipelines/english-documentary/script-director.md` — natural spoken English.
+- `pipelines/english-documentary/storyboard-director.md` — cinematic scene planning.
+- `pipelines/english-documentary/assets-director.md` — legal asset sourcing.
+- `pipelines/english-documentary/compose-director.md` — Remotion production.
+- `pipelines/english-documentary/review-director.md` — creative and technical QA.
+- `pipelines/english-documentary/deliver-director.md` — verified delivery.
 
 ## Meta
 - `meta/reviewer.md` — independent editorial and technical review.
-- `meta/zero-budget-policy.md` — permitted tools, cost and licensing rules.
-
-Read the relevant skill before each stage. The agent—not a Python orchestration script—makes the creative decisions.
+- `meta/zero-budget-policy.md` — tools, cost, and licensing rules.

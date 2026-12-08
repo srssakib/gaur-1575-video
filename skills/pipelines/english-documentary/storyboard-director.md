@@ -1,0 +1,3 @@
+# Storyboard Director
+
+For each scene specify ID, duration, narration segment, English on-screen text, visual subject, background, camera movement, animation/action, transition, sound cues, and asset requirements. Use layered 2D parallax, animated maps, timelines, archival documents, silhouettes, object close-ups, exploded views, and atmosphere. No three consecutive scenes may share the same visual structure. Avoid title-card slideshows and repeated backgrounds. Reveal new visual information every 10–15 seconds. Vary shot scale, angle, composition, and movement while maintaining consistent art direction.

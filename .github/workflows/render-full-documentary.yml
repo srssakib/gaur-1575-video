@@ -1,51 +1,35 @@
-name: Render full Bangla documentary
-
+name: Render English documentary
 on:
   push:
     branches: [main]
-    paths:
-      - 'src/**'
-      - 'content/**'
-      - 'scripts/voice-full.sh'
-      - 'package.json'
-      - 'package-lock.json'
-      - '.github/workflows/render-full-documentary.yml'
+    paths: ['src/**', 'content/**', 'scripts/voice-full.sh', 'package.json', 'package-lock.json', '.github/workflows/render-full-documentary.yml']
   workflow_dispatch:
-
-permissions:
-  contents: read
-
+permissions: {contents: read}
 jobs:
   render-full-documentary:
     runs-on: ubuntu-latest
     timeout-minutes: 45
     steps:
-      - name: Download latest main branch source
-        run: |
-          curl -L https://github.com/srssakib/gaur-1575-video/archive/refs/heads/main.zip -o source.zip
-          unzip -q source.zip
-          cp -a gaur-1575-video-main/. .
-          rm source.zip
+      - name: Checkout exact triggering commit
+        uses: actions/checkout@v4
       - name: Setup Node
         uses: actions/setup-node@v4
-        with:
-          node-version: 22
+        with: {node-version: 22}
       - name: Setup Python
         uses: actions/setup-python@v5
-        with:
-          python-version: '3.11'
-      - name: Install Bengali fonts and system tools
+        with: {python-version: '3.11'}
+      - name: Install media tools and fonts
         run: |
           sudo apt-get update
-          sudo apt-get install -y ffmpeg fonts-noto-core fonts-noto-extra fonts-freefont-ttf
+          sudo apt-get install -y ffmpeg fonts-liberation fonts-noto-core
           fc-cache -f
       - name: Install Node dependencies
-        run: npm install
+        run: npm ci
       - name: Ensure Remotion browser
         run: npx remotion browser ensure
-      - name: Generate full Bangla narration
+      - name: Generate English narration
         run: bash scripts/voice-full.sh
-      - name: Render 16:9 full documentary at 60 FPS
+      - name: Render 16:9 documentary at 60 FPS
         run: npx remotion render src/index.ts AntikytheraFull out/antikythera-full-documentary.mp4 --codec=h264 --audio-codec=aac
       - name: Verify MP4
         run: |
@@ -54,6 +38,6 @@ jobs:
       - name: Upload final MP4
         uses: actions/upload-artifact@v4
         with:
-          name: peculiar-artefact-antikythera-full-documentary
+          name: peculiar-artefact-english-documentary
           path: out/antikythera-full-documentary.mp4
           retention-days: 7

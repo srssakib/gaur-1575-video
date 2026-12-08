@@ -1,0 +1,3 @@
+# Compose Director
+
+Read the storyboard and asset manifest before editing. Build bespoke scene motion in Remotion, not generic finished scenes. Use 1920×1080 at 60 fps for long-form and 1080×1920 at 30 fps for Shorts. Add purposeful camera movement, layered depth, parallax, and scene-specific animation. Generate English narration using configured online TTS only when available; disclose limitations. Synchronize narration, scenes, captions, music, and SFX. Use licensed music and duck it beneath narration. Render H.264/AAC, validate with FFmpeg/ffprobe, and inspect representative frames before claiming delivery.

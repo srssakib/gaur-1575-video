@@ -1,26 +1,19 @@
 name: peculiar-artefact-documentary
-version: "1.0"
-language: bn
+version: "2.0"
+language: en
+audience: global-english
 visual:
-  format: cinematic-2d-documentary
-  palette:
-    deep_ink: "#101820"
-    warm_paper: "#F2E8D5"
-    antique_gold: "#C99B56"
-    muted_teal: "#28727D"
-    alert_rust: "#A94F3D"
-  typography:
-    primary: "Noto Sans Bengali"
-    title_weight: 800
-    body_weight: 500
+  format: cinematic-documentary
+  palette: {deep_ink: "#101820", warm_paper: "#F2E8D5", antique_gold: "#C99B56", muted_teal: "#28727D", alert_rust: "#A94F3D"}
+  typography: {primary: "Inter, Arial, sans-serif", title_weight: 800, body_weight: 500}
   motion:
-    camera: "slow purposeful push, pan, and parallax"
-    transitions: "match cuts, motivated wipes, light fades"
-    avoid: ["static slideshow", "random zooms", "repetitive title cards"]
+    camera: "purposeful push, pan, tracking, and parallax"
+    transitions: "motivated cuts, match cuts, restrained dissolves, light fades"
+    avoid: ["static slideshow", "random zooms", "repetitive title cards", "reused backgrounds"]
+  visual_rhythm: {reveal_interval_seconds: 12, max_consecutive_similar_scenes: 2}
 audio:
-  narration: "natural Bangla storyteller; varied pace and intentional pauses"
-  music: "only verified royalty-free or public-domain music"
-  mix: "narration clearly foregrounded; music ducked"
-quality:
-  reveal_interval_seconds: 15
-  max_consecutive_similar_scenes: 2
+  narration: "natural expressive English storyteller; varied pace, pauses, and emphasis"
+  music: "licensed royalty-free or public-domain music only"
+  sound_design: "scene-matched ambience and motivated sound effects when available"
+  mix: "narration foregrounded; music ducked; no clipping"
+quality: {language: English only, visual_review: true, audio_review: true, factual_sources_minimum: 2}
