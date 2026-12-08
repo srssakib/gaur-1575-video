@@ -1,4 +1,4 @@
-name: Render English documentary
+name: Render Shackleton 15-minute documentary
 on:
   push:
     branches: [main]
@@ -8,10 +8,13 @@ permissions: {contents: read}
 jobs:
   render-full-documentary:
     runs-on: ubuntu-latest
-    timeout-minutes: 45
+    timeout-minutes: 90
     steps:
-      - name: Checkout exact triggering commit
+      - name: Checkout main branch
         uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 1
       - name: Setup Node
         uses: actions/setup-node@v4
         with: {node-version: 22}
@@ -27,17 +30,18 @@ jobs:
         run: npm ci
       - name: Ensure Remotion browser
         run: npx remotion browser ensure
-      - name: Generate English narration
+      - name: Generate expressive English narration and ambience
         run: bash scripts/voice-full.sh
-      - name: Render 16:9 documentary at 60 FPS
-        run: npx remotion render src/index.ts AntikytheraFull out/antikythera-full-documentary.mp4 --codec=h264 --audio-codec=aac
-      - name: Verify MP4
+      - name: Render 15-minute cinematic documentary at 1080p 60 FPS
+        run: npx remotion render src/index.ts AntikytheraFull out/shackleton-endurance-15min.mp4 --codec=h264 --audio-codec=aac --crf=17 --jpeg-quality=95
+      - name: Verify final MP4
         run: |
-          test -s out/antikythera-full-documentary.mp4
-          bash scripts/qa-video.sh out/antikythera-full-documentary.mp4
+          test -s out/shackleton-endurance-15min.mp4
+          ffprobe -v error -show_entries stream=codec_name,width,height,r_frame_rate -show_entries format=duration -of json out/shackleton-endurance-15min.mp4
+          bash scripts/qa-video.sh out/shackleton-endurance-15min.mp4
       - name: Upload final MP4
         uses: actions/upload-artifact@v4
         with:
-          name: peculiar-artefact-english-documentary
-          path: out/antikythera-full-documentary.mp4
+          name: peculiar-artefact-shackleton-15min
+          path: out/shackleton-endurance-15min.mp4
           retention-days: 7
