@@ -1,0 +1,26 @@
+name: peculiar-artefact-documentary
+version: "1.0"
+language: bn
+visual:
+  format: cinematic-2d-documentary
+  palette:
+    deep_ink: "#101820"
+    warm_paper: "#F2E8D5"
+    antique_gold: "#C99B56"
+    muted_teal: "#28727D"
+    alert_rust: "#A94F3D"
+  typography:
+    primary: "Noto Sans Bengali"
+    title_weight: 800
+    body_weight: 500
+  motion:
+    camera: "slow purposeful push, pan, and parallax"
+    transitions: "match cuts, motivated wipes, light fades"
+    avoid: ["static slideshow", "random zooms", "repetitive title cards"]
+audio:
+  narration: "natural Bangla storyteller; varied pace and intentional pauses"
+  music: "only verified royalty-free or public-domain music"
+  mix: "narration clearly foregrounded; music ducked"
+quality:
+  reveal_interval_seconds: 15
+  max_consecutive_similar_scenes: 2
