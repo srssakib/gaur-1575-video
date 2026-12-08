@@ -1,92 +1,146 @@
 import React from 'react';
 import {AbsoluteFill, Audio, interpolate, staticFile, useCurrentFrame} from 'remotion';
 
+const FPS = 60;
+const SCENE_FRAMES = 3000;
 const scenes = [
-  {title:'What Was Hidden Beneath the Sea?',sub:'Divers Discover a 2,000-Year-Old Shipwreck',tag:'1900 • Mediterranean Sea',kind:0},
-  {title:'At First, It Looked Like…',sub:'A Human Body on the Ocean Floor',tag:'An Unexpected Discovery',kind:1},
-  {title:'But It Wasn't a Person',sub:'It Was an Ancient Shipwreck',tag:'Near the Island of Antikythera',kind:2},
-  {title:'Statues, Jewelry, Coins',sub:'A Lost World Was Rising from the Sea',tag:'The Recovery • 1900–1902',kind:3},
-  {title:'The Strangest Object',sub:'A Small, Corroded Lump of Bronze',tag:'At First, Nobody Noticed',kind:4},
-  {title:'Gears Hidden Inside!',sub:'This Was No Ordinary Relic',tag:'1902 • A New Clue',kind:5},
-  {title:'The Antikythera Mechanism',sub:'A 2,000-Year-Old Mechanical Calculator',tag:'Ancient Greece',kind:6},
-  {title:'Turn a Handle. Calculate the Sky.',sub:'Modeling the Sun, Moon and Planets',tag:'A Mechanical Analogue Calculator',kind:7},
-  {title:'It Could Predict Eclipses!',sub:'Cycles of Solar and Lunar Eclipses',tag:'Astronomical Calculations',kind:8},
-  {title:'How Was It So Precise?',sub:'A Complex System of Interlocking Gears',tag:'Ancient Engineering',kind:9},
-  {title:'Only Part of It Survives',sub:'The Remains Are in 82 Fragments',tag:'A Puzzle for Researchers',kind:10},
-  {title:'X-Rays Revealed Its Secrets',sub:'Hidden Inscriptions and Gears Came into View',tag:'Modern Imaging Technology',kind:11},
-  {title:'What About the Planets?',sub:'UCL Researchers Proposed a New Reconstruction',tag:'Research Published • 2021',kind:12},
-  {title:'Then, for Nearly a Thousand Years…',sub:'Comparable Machines Are Rare in the Record',tag:'A Mystery in History',kind:13},
-  {title:'Why Was This Knowledge Lost?',sub:'War, Time, and Lost Expertise Are Possible Factors',tag:'There Is No Certain Answer',kind:14},
-  {title:'A Question Hidden Beneath the Sea',sub:'Have We Underestimated the Ancient World?',tag:'PECULIAR ARTEFACT',kind:15},
+  {title:'THE SHIP THAT DISAPPEARED',sub:'Twenty-eight men. One frozen ocean. No way home.',chapter:'THE ENDURANCE EXPEDITION • 1914–1916',kind:'storm'},
+  {title:'A CONTINENT LEFT TO CROSS',sub:'Shackleton set out to cross Antarctica on foot.',chapter:'01 / THE AMBITION',kind:'map'},
+  {title:'BUILT FOR THE ICE',sub:'A wooden ship. A hand-picked crew. A dangerous plan.',chapter:'02 / THE CREW',kind:'ship'},
+  {title:'THE LAST LAND IN SIGHT',sub:'South Georgia • December 5, 1914',chapter:'03 / THE POINT OF NO RETURN',kind:'map2'},
+  {title:'THE ICE CLOSES IN',sub:'January 18, 1915 — Endurance is trapped.',chapter:'04 / THE WEDDELL SEA',kind:'ice'},
+  {title:'A WORLD WITHOUT SUNLIGHT',sub:'Months of darkness. A fragile routine.',chapter:'05 / THE POLAR NIGHT',kind:'night'},
+  {title:'THE HULL BEGINS TO FAIL',sub:'The pressure is stronger than the ship.',chapter:'06 / THE CRUSH',kind:'crush'},
+  {title:'ABANDON SHIP',sub:'October 27, 1915 — The crew steps onto the ice.',chapter:'07 / NO TURNING BACK',kind:'abandon'},
+  {title:'THE SHIP GOES UNDER',sub:'November 21, 1915 — Endurance disappears.',chapter:'08 / THE SINKING',kind:'sinking'},
+  {title:'PATience CAMP',sub:'Their only hope is to drift with the ice.',chapter:'09 / THE LONG WAIT',kind:'camp'},
+  {title:'THREE BOATS. ONE CHANCE.',sub:'The ice breaks. The crew launches into open water.',chapter:'10 / THE ESCAPE',kind:'boats'},
+  {title:'ELEPHANT ISLAND',sub:'497 days since the crew last stood on land.',chapter:'11 / A PLACE TO WAIT',kind:'island'},
+  {title:'800 MILES OF OPEN OCEAN',sub:'Six men sail the James Caird toward South Georgia.',chapter:'12 / THE JAMES CAIRD',kind:'caird'},
+  {title:'A NEEDLE IN A WHITE OCEAN',sub:'Captain Worsley navigates through storm and cloud.',chapter:'13 / THE CROSSING',kind:'navigation'},
+  {title:'ACROSS THE UNKNOWN',sub:'Three men cross South Georgia’s frozen mountains.',chapter:'14 / THE MOUNTAIN CROSSING',kind:'mountains'},
+  {title:'THE RESCUE THAT KEPT FAILING',sub:'Ice turns back ship after ship.',chapter:'15 / ELEPHANT ISLAND',kind:'rescue'},
+  {title:'A SHIP ON THE HORIZON',sub:'August 30, 1916 — The Yelcho reaches the island.',chapter:'16 / EVERYONE COMES HOME',kind:'yelcho'},
+  {title:'THE SHIP WAS LOST. THE CREW SURVIVED.',sub:'The mission failed. The men made it home.',chapter:'THE LEGACY OF ENDURANCE',kind:'legacy'},
 ];
 
-const Art: React.FC<{kind:number; progress:number}> = ({kind, progress}) => {
-  const drift = Math.sin(progress * Math.PI * 2) * 18;
-  const brass = '#c99b56';
-  const pale = '#e6d1a6';
-  const blue = '#28727d';
-  const gear = (cx:number,cy:number,r:number,teeth:number,rot:number) => {
-    const pts = Array.from({length:teeth*4},(_,i) => {
-      const a=(i/(teeth*4))*Math.PI*2+rot;
-      const rr = r * ([0,1,2,3].includes(i%4) ? ([1,1.12,1.12,1][i%4]) : 1);
-      return `${cx+Math.cos(a)*rr},${cy+Math.sin(a)*rr}`;
-    }).join(' ');
-    return <g><polygon points={pts} fill={brass} stroke={pale} strokeWidth="5"/><circle cx={cx} cy={cy} r={r*.64} fill="#17272c" stroke={pale} strokeWidth="6"/><circle cx={cx} cy={cy} r={r*.15} fill={pale}/></g>;
-  };
-  return <svg viewBox="0 0 1000 520" style={{width:'100%',height:'100%'}}>
-    <defs>
-      <linearGradient id="deepsea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#245563"/><stop offset="1" stopColor="#07151e"/></linearGradient>
-      <radialGradient id="lamp"><stop offset="0" stopColor="#e9c887" stopOpacity=".8"/><stop offset="1" stopColor="#e9c887" stopOpacity="0"/></radialGradient>
-    </defs>
-    <rect width="1000" height="520" fill="url(#deepsea)"/>
-    <circle cx="760" cy="100" r="210" fill="url(#lamp)" opacity=".55"/>
-    {kind<=4 ? <>
-      <path d="M80 350 Q500 300 920 355 L850 455 Q500 500 150 445Z" fill="#352c27" stroke="#94765a" strokeWidth="10"/>
-      <path d="M150 345 Q500 420 850 345" stroke="#c2a06e" strokeWidth="15" fill="none"/>
-      {Array.from({length:12},(_,i)=><circle key={i} cx={180+i*58} cy={390+Math.sin(i)*25} r="9" fill="#d7bd8d"/>)}
-      {kind===0 || kind===1 ? <g transform={`translate(0 ${drift})`}><path d="M430 100 Q500 50 570 100 L600 230 Q500 280 400 230Z" fill="#9a9a8b" stroke="#d7d0bd" strokeWidth="8"/><circle cx="500" cy="140" r="36" fill="#283d42"/></g> : <g>{Array.from({length:5},(_,i)=><path key={i} d={`M${230+i*115} 320 l45 -120 l45 120`} fill="none" stroke={brass} strokeWidth="13"/>)}</g>}
-    </> : <>
-      <ellipse cx="500" cy="450" rx="360" ry="45" fill="#02090d" opacity=".6"/>
-      <g transform={`translate(0 ${drift}) rotate(-5 500 260)`}>
-        {gear(390,255,120,16,progress*2)}
-        {gear(570,255,85,14,-progress*1.7)}
-        {gear(500,130,55,12,progress*2.3)}
-        <rect x="300" y="100" width="400" height="310" rx="18" fill="none" stroke={pale} strokeWidth="8" opacity=".65"/>
-        <path d="M330 350 Q500 300 670 350" stroke={brass} strokeWidth="10" fill="none"/>
-      </g>
-      {kind===8 || kind===12 || kind===13 || kind===14 || kind===15 ? <g fill="none" stroke={pale} strokeWidth="5" opacity=".8"><circle cx="500" cy="255" r="190"/><ellipse cx="500" cy="255" rx="260" ry="80"/><path d="M500 55V455M300 255H700"/></g> : null}
-    </>}
-  </svg>;
+const StarField: React.FC<{seed:number; drift:number}> = ({seed,drift}) => <g opacity=".8">
+  {Array.from({length:75},(_,i)=>{
+    const x=(i*173+seed*97)%1920, y=(i*83+seed*61)%650;
+    return <circle key={i} cx={(x+drift*(i%5+1))%1920} cy={y} r={i%9===0?3:1.5} fill="#e7f0ee" opacity={.25+(i%6)*.1}/>;
+  })}
+</g>;
+
+const WaveField: React.FC<{frame:number; strength:number}> = ({frame,strength}) => <g fill="none" stroke="#8ab6bd" strokeOpacity=".32">
+  {Array.from({length:11},(_,i)=><path key={i} d={`M0 ${610+i*39} Q240 ${570+i*39+Math.sin(frame/30+i)*strength} 480 ${610+i*39} T960 ${610+i*39} T1440 ${610+i*39} T1920 ${610+i*39}`} strokeWidth={2+i%3}/>)}
+</g>;
+
+const Ship: React.FC<{x:number;y:number;scale:number;tilt:number;broken?:boolean}> = ({x,y,scale,tilt,broken}) => <g transform={`translate(${x} ${y}) scale(${scale}) rotate(${tilt} 0 0)`}>
+  <path d="M-330 0 L310 0 L245 92 L-250 92Z" fill="#332d29" stroke="#c6b18c" strokeWidth="8"/>
+  <path d="M-260 0 L-260 -210 M-50 0 L-50 -300 M170 0 L170 -225" stroke="#c6b18c" strokeWidth="8"/>
+  <path d="M-255 -190 L-65 -190 L-65 -18 L-255 -18Z M-43 -270 L145 -270 L145 -18 L-43 -18Z M177 -205 L315 -205 L315 -18 L177 -18Z" fill="#e8e2d4" fillOpacity=".75" stroke="#b49b72" strokeWidth="5"/>
+  <path d="M-330 0 L-250 92 L245 92 L310 0" fill="none" stroke="#e0c69a" strokeWidth="7"/>
+  {broken?<path d="M-110 18 L-70 53 L-20 30 L40 82 L100 42 L155 76" stroke="#f0d7a7" strokeWidth="13" fill="none"/>:null}
+</g>;
+
+const Visual: React.FC<{kind:string;frame:number;progress:number}> = ({kind,frame,progress}) => {
+ const bob=Math.sin(frame/37)*15, sway=Math.sin(frame/70)*7, zoom=1+progress*.08;
+ const ice='#c9e0df', gold='#d5ad72', navy='#071923';
+ if(kind==='storm'||kind==='ship'||kind==='sinking'||kind==='yelcho'){
+   return <svg viewBox="0 0 1920 1080" preserveAspectRatio="xMidYMid slice" style={{width:'100%',height:'100%'}}>
+    <defs><linearGradient id="sea" x2="0" y2="1"><stop stopColor="#183946"/><stop offset=".55" stopColor="#0b202b"/><stop offset="1" stopColor="#020b11"/></linearGradient><radialGradient id="glow"><stop stopColor="#c6d7d1" stopOpacity=".5"/><stop offset="1" stopColor="#c6d7d1" stopOpacity="0"/></radialGradient></defs>
+    <rect width="1920" height="1080" fill="url(#sea)"/><ellipse cx="1420" cy="260" rx="500" ry="360" fill="url(#glow)"/>
+    <StarField seed={4} drift={frame/110}/>
+    <path d="M0 620 Q400 540 800 630 T1600 610 T1920 640 L1920 1080 L0 1080Z" fill="#07141d"/>
+    <WaveField frame={frame} strength={kind==='storm'?90:25}/>
+    <g transform={`translate(${kind==='yelcho'?980:950} ${kind==='yelcho'?610+bob:570+bob}) scale(${kind==='yelcho'?.8:1.15})`}><Ship x={0} y={0} scale={1} tilt={kind==='sinking'?14+progress*18:sway} broken={kind==='sinking'}/></g>
+    {kind==='storm'?<g stroke="#d7e8e5" strokeOpacity=".45" strokeWidth="7" fill="none"><path d={`M0 260 Q450 ${170+bob} 950 270 T1920 240`}/><path d="M0 350 Q520 270 1000 355 T1920 330"/></g>:null}
+    {kind==='sinking'?<g fill={ice} opacity=".8"><path d="M0 720 L400 690 L560 760 L800 720 L980 780 L1220 710 L1480 760 L1920 700 L1920 1080 L0 1080Z"/></g>:null}
+   </svg>;
+ }
+ if(kind==='map'||kind==='map2'||kind==='navigation'){
+   const points=[[300,760],[560,610],[820,520],[1100,610],[1430,700],[1660,820]];
+   const d=points.map((p,i)=>(i?'L':'M')+p[0]+' '+p[1]).join(' ');
+   return <svg viewBox="0 0 1920 1080" style={{width:'100%',height:'100%'}}>
+    <defs><linearGradient id="mapbg" x2="1" y2="1"><stop stopColor="#0c2732"/><stop offset="1" stopColor="#1e4650"/></linearGradient></defs>
+    <rect width="1920" height="1080" fill="url(#mapbg)"/>
+    {Array.from({length:15},(_,i)=><path key={i} d={`M${i*150-100} 100 Q${i*150+90} 550 ${i*150-50} 1080`} stroke="#91b6ae" strokeOpacity=".12" fill="none" strokeWidth="2"/>)}
+    <path d="M0 200 Q400 130 600 270 Q780 380 940 250 Q1110 150 1240 300 Q1430 490 1920 260 L1920 0 L0 0Z" fill="#d6e2d5" fillOpacity=".12"/>
+    <path d="M0 880 Q300 720 520 860 Q800 1010 1050 840 Q1300 690 1520 900 Q1730 1040 1920 850 L1920 1080 L0 1080Z" fill="#d6e2d5" fillOpacity=".15"/>
+    <path d={d} stroke={gold} strokeWidth="7" strokeDasharray="16 16" fill="none" strokeDashoffset={-progress*700}/>
+    {points.map((p,i)=><g key={i}><circle cx={p[0]} cy={p[1]} r={i===Math.floor(progress*5)?18:9} fill={gold}/><circle cx={p[0]} cy={p[1]} r="30" stroke={gold} strokeOpacity=".5" fill="none"/></g>)}
+    <g transform={`translate(${points[0][0]+progress*1300} ${points[0][1]-progress*30}) rotate(-12)`}><path d="M-45 0 L35 0 L20 20 L-30 20Z" fill="#f1e8d5" stroke="#172b31" strokeWidth="3"/></g>
+    <text x="140" y="160" fill="#d7e5dc" fontSize="30" letterSpacing="8">SOUTHERN OCEAN • EXPEDITION ROUTE</text>
+   </svg>;
+ }
+ if(kind==='ice'||kind==='crush'||kind==='abandon'){
+   return <svg viewBox="0 0 1920 1080" style={{width:'100%',height:'100%'}}>
+    <defs><linearGradient id="icebg" x2="0" y2="1"><stop stopColor="#a8c8c9"/><stop offset=".6" stopColor="#507985"/><stop offset="1" stopColor="#102b35"/></linearGradient></defs>
+    <rect width="1920" height="1080" fill="url(#icebg)"/>
+    {Array.from({length:13},(_,i)=><path key={i} d={`M${i*170-80} 350 L${i*170+30} 470 L${i*170-10} 620 L${i*170+110} 790 L${i*170+20} 1080`} stroke="#e4f1e8" strokeOpacity=".4" strokeWidth={4+i%4*2} fill="none"/>)}
+    <path d="M0 700 L260 620 L500 730 L750 600 L980 720 L1220 590 L1510 710 L1750 620 L1920 700 L1920 1080 L0 1080Z" fill="#d2e4df" opacity=".78"/>
+    <g transform={`translate(960 ${510+bob}) scale(1.25)`}><Ship x={0} y={0} scale={1} tilt={kind==='crush'?18+progress*20:kind==='abandon'?5:0} broken={kind!=='ice'}/></g>
+    {kind==='crush'?<g stroke="#f5ffff" strokeWidth="14" fill="none"><path d={`M450 560 L730 690 L620 830 L880 900`}/><path d={`M1400 500 L1220 680 L1350 850 L1100 960`}/></g>:null}
+    {kind==='abandon'?<g fill="#182c34">{Array.from({length:18},(_,i)=><circle key={i} cx={400+i*65} cy={790+Math.sin(i)*30} r="15"/>)}</g>:null}
+   </svg>;
+ }
+ if(kind==='night'||kind==='camp'){
+   return <svg viewBox="0 0 1920 1080" style={{width:'100%',height:'100%'}}>
+    <defs><linearGradient id="night" x2="0" y2="1"><stop stopColor="#071421"/><stop offset=".65" stopColor="#1a3948"/><stop offset="1" stopColor="#aec5c4"/></linearGradient><radialGradient id="aurora"><stop stopColor="#77c6b3" stopOpacity=".5"/><stop offset="1" stopColor="#77c6b3" stopOpacity="0"/></radialGradient></defs>
+    <rect width="1920" height="1080" fill="url(#night)"/><ellipse cx="900" cy="260" rx="750" ry="240" fill="url(#aurora)"/>
+    <StarField seed={17} drift={frame/90}/>
+    <path d="M0 780 L300 710 L540 770 L800 690 L1060 770 L1300 700 L1550 770 L1920 690 L1920 1080 L0 1080Z" fill="#d5e5e2"/>
+    {kind==='camp'?Array.from({length:6},(_,i)=><g key={i} transform={`translate(${400+i*220} ${700+Math.sin(i)*15})`}><path d="M-75 0 L0 -110 L75 0Z" fill="#263e48" stroke="#e6ece4" strokeWidth="5"/><path d="M-25 0 L0 -48 L25 0Z" fill="#e3b978"/></g>):<g transform="translate(950 720)"><path d="M-350 0 L0 -180 L350 0" stroke="#e7d6b3" strokeWidth="7" fill="none"/><path d="M-300 0 L300 0" stroke="#e7d6b3" strokeWidth="7"/></g>}
+   </svg>;
+ }
+ if(kind==='boats'||kind==='caird'||kind==='island'||kind==='rescue'){
+   return <svg viewBox="0 0 1920 1080" style={{width:'100%',height:'100%'}}>
+    <defs><linearGradient id="ocean" x2="0" y2="1"><stop stopColor="#163c4a"/><stop offset="1" stopColor="#020d16"/></linearGradient></defs>
+    <rect width="1920" height="1080" fill="url(#ocean)"/><WaveField frame={frame} strength={kind==='caird'?110:40}/>
+    {kind==='island'?<path d="M250 740 L500 580 L680 660 L880 420 L1080 620 L1360 650 L1620 790 L1920 820 L1920 1080 L0 1080Z" fill="#263e42" stroke="#d6e2dc" strokeWidth="10"/>:null}
+    {kind==='rescue'?<g transform="translate(1380 610)"><Ship x={0} y={0} scale=".9" tilt={0}/></g>:null}
+    {Array.from({length:kind==='boats'?3:1},(_,i)=><g key={i} transform={`translate(${kind==='boats'?480+i*500:kind==='caird'?950+Math.sin(frame/45)*70:950} ${kind==='caird'?600+bob:kind==='island'?800:650+bob}) scale(${kind==='caird'?1.1:.7})`}><path d="M-170 0 L170 0 L125 55 L-125 55Z" fill="#6c4c35" stroke="#e0c9a3" strokeWidth="8"/><path d="M0 0 L0 -230 M0 -210 L-115 -20 L0 -20Z M8 -190 L115 -20 L8 -20Z" fill="#e9e4d7" stroke="#b59b77" strokeWidth="5"/></g>)}
+    {kind==='caird'?<g stroke="#b7d0d0" strokeOpacity=".4" strokeWidth="5" fill="none"><path d={`M0 300 Q450 ${180+bob} 900 300 T1920 280`}/><path d="M0 410 Q450 300 900 410 T1920 390"/></g>:null}
+   </svg>;
+ }
+ if(kind==='mountains'){
+   return <svg viewBox="0 0 1920 1080" style={{width:'100%',height:'100%'}}>
+    <defs><linearGradient id="alpine" x2="0" y2="1"><stop stopColor="#243f51"/><stop offset="1" stopColor="#b7d0d0"/></linearGradient></defs>
+    <rect width="1920" height="1080" fill="url(#alpine)"/>
+    <path d="M0 860 L300 340 L470 620 L720 180 L980 660 L1220 250 L1500 680 L1720 330 L1920 740 L1920 1080 L0 1080Z" fill="#d9e5e0"/>
+    <path d="M300 340 L365 470 L470 620 L720 180 L800 390 L980 660 L1220 250 L1300 420 L1500 680 L1720 330 L1800 500" stroke="#ffffff" strokeWidth="12" fill="none" opacity=".8"/>
+    <path d="M0 900 Q500 790 1000 900 T1920 850" stroke="#78969b" strokeWidth="12" fill="none"/>
+    <g transform={`translate(${760+progress*360} ${720-bob})`} fill="#132b34"><circle cy="-30" r="18"/><path d="M-16 -12 L16 -12 L24 70 L-24 70Z"/></g>
+   </svg>;
+ }
+ return <svg viewBox="0 0 1920 1080" style={{width:'100%',height:'100%'}}><rect width="1920" height="1080" fill="#0b2531"/><StarField seed={9} drift={frame/100}/><circle cx="960" cy="520" r={220+Math.sin(frame/40)*16} fill="none" stroke={gold} strokeWidth="5"/><circle cx="960" cy="520" r="145" fill="none" stroke="#9bb8b4" strokeWidth="3"/><path d="M960 230V810 M670 520H1250" stroke="#9bb8b4" strokeWidth="3"/><text x="960" y="540" textAnchor="middle" fill="#e8d7b7" fontSize="42" letterSpacing="10">ENDURANCE</text></svg>;
 };
 
 export const AntikytheraFull: React.FC = () => {
-  const frame = useCurrentFrame();
-  const fps = 60;
-  const sceneFrames = 1200;
-  const index = Math.min(scenes.length-1, Math.floor(frame/sceneFrames));
-  const scene = scenes[index];
-  const local = frame-index*sceneFrames;
-  const progress = local/sceneFrames;
-  const opacity = interpolate(local,[0,35,sceneFrames-35,sceneFrames],[0,1,1,0],{extrapolateLeft:'clamp',extrapolateRight:'clamp'});
-  const lift = interpolate(local,[0,45],[32,0],{extrapolateRight:'clamp'});
-  return <AbsoluteFill style={{background:'radial-gradient(ellipse at 50% 35%, #34434a 0%, #172126 55%, #0b1115 100%)',color:'#f5eee2',fontFamily:'Noto Sans, Arial, sans-serif',padding:'55px 105px'}}>
-    <div style={{display:'flex',justifyContent:'space-between',fontSize:25,color:'#d6bd91',letterSpacing:2}}>
-      <span>PECULIAR ARTEFACT</span><span>MYSTERIES OF THE ANCIENT WORLD</span>
-    </div>
-    <div style={{position:'absolute',top:145,left:110,right:110,height:570,opacity,transform:`translateY(${lift}px)`}}>
-      <Art kind={scene.kind} progress={progress}/>
-    </div>
-    <div style={{position:'absolute',left:130,right:130,bottom:155,textAlign:'center',opacity,transform:`translateY(${lift}px)`}}>
-      <div style={{fontSize:64,fontWeight:800,lineHeight:1.35,textShadow:'0 5px 24px #000'}}>{scene.title}</div>
-      <div style={{fontSize:32,color:'#e6bd79',marginTop:20,lineHeight:1.5}}>{scene.sub}</div>
-      <div style={{fontSize:22,color:'#9db9b5',marginTop:24,letterSpacing:1}}>{scene.tag}</div>
-    </div>
-    <div style={{position:'absolute',bottom:55,left:110,right:110,height:6,background:'#ffffff25',borderRadius:8}}>
-      <div style={{height:6,width:`${(frame/19200)*100}%`,background:'#e6bd79',borderRadius:8}}/>
-    </div>
-    <div style={{position:'absolute',bottom:22,left:110,right:110,display:'flex',justifyContent:'space-between',fontSize:17,color:'#9aa7a5'}}>
-      <span>Based on Historical Evidence and Ongoing Research</span><span>{String(Math.floor(frame/fps/60)).padStart(2,'0')}:{String(Math.floor(frame/fps)%60).padStart(2,'0')}</span>
-    </div>
-    <Audio src={staticFile('narration.mp3')} volume={1}/>
-  </AbsoluteFill>;
+ const frame=useCurrentFrame();
+ const index=Math.min(scenes.length-1,Math.floor(frame/SCENE_FRAMES));
+ const scene=scenes[index];
+ const local=frame-index*SCENE_FRAMES;
+ const progress=local/SCENE_FRAMES;
+ const fade=interpolate(local,[0,36,SCENE_FRAMES-40,SCENE_FRAMES],[0,1,1,0],{extrapolateLeft:'clamp',extrapolateRight:'clamp'});
+ const rise=interpolate(local,[0,55],[48,0],{extrapolateRight:'clamp'});
+ return <AbsoluteFill style={{background:'#06131c',color:'#f4f0e7',fontFamily:'Noto Sans, Arial, sans-serif'}}>
+  <AbsoluteFill><Visual kind={scene.kind} frame={frame} progress={progress}/></AbsoluteFill>
+  <AbsoluteFill style={{background:'linear-gradient(180deg,rgba(3,13,20,.12) 0%,rgba(3,13,20,.08) 38%,rgba(3,13,20,.84) 100%)'}}/>
+  <div style={{position:'absolute',top:54,left:92,right:92,display:'flex',justifyContent:'space-between',alignItems:'center',opacity:.9}}>
+   <div style={{fontSize:24,letterSpacing:7,fontWeight:700}}>PECULIAR ARTEFACT</div>
+   <div style={{fontSize:18,letterSpacing:4,color:'#d7c39d'}}>A TRUE STORY OF SURVIVAL</div>
+  </div>
+  <div style={{position:'absolute',left:120,right:120,bottom:180,textAlign:'center',opacity:fade,transform:`translateY(${rise}px)`}}>
+   <div style={{fontSize:22,letterSpacing:8,color:'#e5c48f',fontWeight:700,marginBottom:24}}>{scene.chapter}</div>
+   <div style={{fontSize:68,fontWeight:800,lineHeight:1.16,textShadow:'0 5px 30px rgba(0,0,0,.65)',letterSpacing:1}}>{scene.title}</div>
+   <div style={{fontSize:31,lineHeight:1.5,color:'#d7e4e0',marginTop:22,textShadow:'0 2px 18px #000'}}>{scene.sub}</div>
+  </div>
+  <div style={{position:'absolute',left:92,right:92,bottom:76}}>
+   <div style={{height:5,background:'rgba(255,255,255,.22)',borderRadius:8,overflow:'hidden'}}><div style={{height:'100%',width:`${frame/54000*100}%`,background:'#dfbd83'}}/></div>
+   <div style={{display:'flex',justifyContent:'space-between',marginTop:16,fontSize:17,color:'#d5ded9',letterSpacing:2}}><span>THE ENDURANCE EXPEDITION</span><span>{String(Math.floor(frame/FPS/60)).padStart(2,'0')}:{String(Math.floor(frame/FPS)%60).padStart(2,'0')} / 15:00</span></div>
+  </div>
+  <Audio src={staticFile('narration.mp3')} volume={1}/>
+  <Audio src={staticFile('antarctic-ambience.wav')} volume={0.14}/>
+ </AbsoluteFill>;
 };
