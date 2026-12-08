@@ -1,0 +1,20 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Peculiar Artefact Production Brief",
+  "type": "object",
+  "required": ["project_id", "topic", "language", "format", "fps", "sources"],
+  "properties": {
+    "project_id": {"type": "string", "pattern": "^[a-z0-9-]+$"},
+    "topic": {"type": "string", "minLength": 8},
+    "central_question": {"type": "string"},
+    "language": {"const": "bn"},
+    "format": {"enum": ["long_form", "short"]},
+    "width": {"type": "integer", "minimum": 1},
+    "height": {"type": "integer", "minimum": 1},
+    "fps": {"type": "integer", "enum": [30, 60]},
+    "target_duration_seconds": {"type": "integer", "minimum": 15},
+    "sources": {"type": "array", "minItems": 2, "items": {"type": "string", "format": "uri"}},
+    "uncertainties": {"type": "array", "items": {"type": "string"}}
+  },
+  "additionalProperties": false
+}
