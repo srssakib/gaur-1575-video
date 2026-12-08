@@ -2,22 +2,22 @@ import React from 'react';
 import {AbsoluteFill, Audio, interpolate, staticFile, useCurrentFrame} from 'remotion';
 
 const scenes = [
-  {title:'সমুদ্রের নিচে কী ছিল?',sub:'একটি ডুবুরি দল খুঁজে পেল ২,০০০ বছরের পুরোনো জাহাজ',tag:'১৯০০ • ভূমধ্যসাগর',kind:0},
-  {title:'প্রথমে মনে হয়েছিল…',sub:'পানির নিচে পড়ে আছে মানুষের শরীর',tag:'একটি অপ্রত্যাশিত আবিষ্কার',kind:1},
-  {title:'কিন্তু ওটা মানুষ ছিল না',sub:'ওটা ছিল প্রাচীন জাহাজের ধ্বংসাবশেষ',tag:'অ্যান্টিকিথেরা দ্বীপ',kind:2},
-  {title:'মূর্তি, গয়না, মুদ্রা',sub:'সমুদ্রের তলা থেকে উঠছিল হারানো এক জগত',tag:'উদ্ধার অভিযান ১৯০০–১৯০২',kind:3},
-  {title:'সবচেয়ে অদ্ভুত বস্তুটি',sub:'মরিচা ধরা ছোট্ট এক ধাতব দলা',tag:'প্রথমে কেউ গুরুত্ব দেয়নি',kind:4},
-  {title:'ধাতুর ভেতরে গিয়ার!',sub:'এটি কোনো সাধারণ ধ্বংসাবশেষ ছিল না',tag:'১৯০২ • গবেষণার নতুন সূত্র',kind:5},
-  {title:'অ্যান্টিকিথেরা মেকানিজম',sub:'দুই হাজার বছরের পুরোনো যান্ত্রিক গণনাযন্ত্র',tag:'প্রাচীন গ্রিস',kind:6},
-  {title:'হাতে ঘোরালেই আকাশের হিসাব',sub:'সূর্য, চাঁদ ও গ্রহের গতির মডেল',tag:'যান্ত্রিক অ্যানালগ ক্যালকুলেটর',kind:7},
-  {title:'গ্রহণের সময়ও অনুমান!',sub:'সূর্যগ্রহণ ও চন্দ্রগ্রহণের চক্র',tag:'জ্যোতির্বৈজ্ঞানিক গণনা',kind:8},
-  {title:'এত নিখুঁত হিসাব কীভাবে?',sub:'জটিল গিয়ার একসঙ্গে কাজ করত',tag:'প্রাচীন প্রকৌশল',kind:9},
-  {title:'শুধু এক-তৃতীয়াংশ টিকে আছে',sub:'৮২টি খণ্ডে বিভক্ত অবশিষ্ট অংশ',tag:'গবেষণার কঠিন ধাঁধা',kind:10},
-  {title:'এক্স-রে খুলে দিল গোপন রহস্য',sub:'ধাতুর ভেতরের লেখা ও গিয়ার দেখা গেল',tag:'আধুনিক ইমেজিং প্রযুক্তি',kind:11},
-  {title:'গ্রহগুলোর অবস্থান?',sub:'UCL গবেষকেরা নতুন মডেল তৈরি করেন',tag:'গবেষণা প্রকাশ: ২০২১',kind:12},
-  {title:'তারপর প্রায় এক হাজার বছর…',sub:'এমন জটিল যন্ত্রের সমতুল্য নিদর্শন বিরল',tag:'ইতিহাসের বড় প্রশ্ন',kind:13},
-  {title:'জ্ঞানটা হারিয়ে গেল কেন?',sub:'যুদ্ধ, সময়, সীমিত কারিগরি জ্ঞান—সম্ভাবনা অনেক',tag:'নিশ্চিত উত্তর এখনো নেই',kind:14},
-  {title:'সমুদ্রের তলায় লুকানো প্রশ্ন',sub:'আমরা কি প্রাচীন মানুষের ক্ষমতা কম করে দেখি?',tag:'PECULIAR ARTEFACT',kind:15},
+  {title:'What Was Hidden Beneath the Sea?',sub:'Divers Discover a 2,000-Year-Old Shipwreck',tag:'1900 • Mediterranean Sea',kind:0},
+  {title:'At First, It Looked Like…',sub:'A Human Body on the Ocean Floor',tag:'An Unexpected Discovery',kind:1},
+  {title:'But It Wasn't a Person',sub:'It Was an Ancient Shipwreck',tag:'Near the Island of Antikythera',kind:2},
+  {title:'Statues, Jewelry, Coins',sub:'A Lost World Was Rising from the Sea',tag:'The Recovery • 1900–1902',kind:3},
+  {title:'The Strangest Object',sub:'A Small, Corroded Lump of Bronze',tag:'At First, Nobody Noticed',kind:4},
+  {title:'Gears Hidden Inside!',sub:'This Was No Ordinary Relic',tag:'1902 • A New Clue',kind:5},
+  {title:'The Antikythera Mechanism',sub:'A 2,000-Year-Old Mechanical Calculator',tag:'Ancient Greece',kind:6},
+  {title:'Turn a Handle. Calculate the Sky.',sub:'Modeling the Sun, Moon and Planets',tag:'A Mechanical Analogue Calculator',kind:7},
+  {title:'It Could Predict Eclipses!',sub:'Cycles of Solar and Lunar Eclipses',tag:'Astronomical Calculations',kind:8},
+  {title:'How Was It So Precise?',sub:'A Complex System of Interlocking Gears',tag:'Ancient Engineering',kind:9},
+  {title:'Only Part of It Survives',sub:'The Remains Are in 82 Fragments',tag:'A Puzzle for Researchers',kind:10},
+  {title:'X-Rays Revealed Its Secrets',sub:'Hidden Inscriptions and Gears Came into View',tag:'Modern Imaging Technology',kind:11},
+  {title:'What About the Planets?',sub:'UCL Researchers Proposed a New Reconstruction',tag:'Research Published • 2021',kind:12},
+  {title:'Then, for Nearly a Thousand Years…',sub:'Comparable Machines Are Rare in the Record',tag:'A Mystery in History',kind:13},
+  {title:'Why Was This Knowledge Lost?',sub:'War, Time, and Lost Expertise Are Possible Factors',tag:'There Is No Certain Answer',kind:14},
+  {title:'A Question Hidden Beneath the Sea',sub:'Have We Underestimated the Ancient World?',tag:'PECULIAR ARTEFACT',kind:15},
 ];
 
 const Art: React.FC<{kind:number; progress:number}> = ({kind, progress}) => {
@@ -69,9 +69,9 @@ export const AntikytheraFull: React.FC = () => {
   const progress = local/sceneFrames;
   const opacity = interpolate(local,[0,35,sceneFrames-35,sceneFrames],[0,1,1,0],{extrapolateLeft:'clamp',extrapolateRight:'clamp'});
   const lift = interpolate(local,[0,45],[32,0],{extrapolateRight:'clamp'});
-  return <AbsoluteFill style={{background:'radial-gradient(ellipse at 50% 35%, #34434a 0%, #172126 55%, #0b1115 100%)',color:'#f5eee2',fontFamily:'Noto Sans Bengali, FreeSerif, sans-serif',padding:'55px 105px'}}>
+  return <AbsoluteFill style={{background:'radial-gradient(ellipse at 50% 35%, #34434a 0%, #172126 55%, #0b1115 100%)',color:'#f5eee2',fontFamily:'Noto Sans, Arial, sans-serif',padding:'55px 105px'}}>
     <div style={{display:'flex',justifyContent:'space-between',fontSize:25,color:'#d6bd91',letterSpacing:2}}>
-      <span>PECULIAR ARTEFACT</span><span>বাংলার হারানো ইতিহাস</span>
+      <span>PECULIAR ARTEFACT</span><span>MYSTERIES OF THE ANCIENT WORLD</span>
     </div>
     <div style={{position:'absolute',top:145,left:110,right:110,height:570,opacity,transform:`translateY(${lift}px)`}}>
       <Art kind={scene.kind} progress={progress}/>
@@ -85,7 +85,7 @@ export const AntikytheraFull: React.FC = () => {
       <div style={{height:6,width:`${(frame/19200)*100}%`,background:'#e6bd79',borderRadius:8}}/>
     </div>
     <div style={{position:'absolute',bottom:22,left:110,right:110,display:'flex',justifyContent:'space-between',fontSize:17,color:'#9aa7a5'}}>
-      <span>ঐতিহাসিক তথ্য ও গবেষণাভিত্তিক পুনর্গঠন</span><span>{String(Math.floor(frame/fps/60)).padStart(2,'0')}:{String(Math.floor(frame/fps)%60).padStart(2,'0')}</span>
+      <span>Based on Historical Evidence and Ongoing Research</span><span>{String(Math.floor(frame/fps/60)).padStart(2,'0')}:{String(Math.floor(frame/fps)%60).padStart(2,'0')}</span>
     </div>
     <Audio src={staticFile('narration.mp3')} volume={1}/>
   </AbsoluteFill>;
