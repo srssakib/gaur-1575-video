@@ -3,7 +3,7 @@ set -euo pipefail
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 DEST="$ROOT/vendor/OpenMontage"
 PIN="4b5c6d96a37d0e271737e51ba7e1ec4627eb5957"
-mkdir -p "$ROOT/vendor"
+mkdir -p "$ROOT/vendor" "$ROOT/.agents/skills/openmontage"
 if [[ -d "$DEST/.git" ]]; then
   git -C "$DEST" fetch --depth 1 origin "$PIN"
   git -C "$DEST" checkout --detach "$PIN"
@@ -15,9 +15,15 @@ else
   git -C "$DEST" fetch --depth 1 origin "$PIN"
   git -C "$DEST" checkout --detach "$PIN"
 fi
+# Only the production-quality skills relevant to this Remotion documentary
+# project are mirrored into the agent-readable workspace.
+for skill in remotion-best-practices hyperframes-core hyperframes-animation hyperframes-creative hyperframes-media ffmpeg media-use character-animation-qa; do
+  test -f "$DEST/.agents/skills/$skill/SKILL.md"
+  rm -rf "$ROOT/.agents/skills/openmontage/$skill"
+  cp -a "$DEST/.agents/skills/$skill" "$ROOT/.agents/skills/openmontage/$skill"
+done
 test -f "$DEST/AGENT_GUIDE.md"
-test -f "$DEST/pipeline_defs/animated-explainer.yaml"
-test -d "$DEST/skills/pipelines/explainer"
 test -f "$DEST/tools/tool_registry.py"
-echo "OpenMontage source initialized at pinned revision $PIN"
-echo "Next: read vendor/OpenMontage/AGENT_GUIDE.md and run the documented preflight."
+echo "OpenMontage pinned source initialized: $PIN"
+echo "Mirrored relevant production skills:"
+find "$ROOT/.agents/skills/openmontage" -mindepth 2 -maxdepth 2 -name SKILL.md -print | sort

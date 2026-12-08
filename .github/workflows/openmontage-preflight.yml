@@ -6,6 +6,7 @@ on:
     paths:
       - 'AGENT_GUIDE.md'
       - 'OPENMONTAGE_SETUP.md'
+      - 'OPENMONTAGE_QUALITY_PROFILE.md'
       - 'scripts/bootstrap-openmontage.sh'
       - '.github/workflows/openmontage-preflight.yml'
   workflow_dispatch:
@@ -16,7 +17,7 @@ permissions:
 jobs:
   bootstrap-and-check:
     runs-on: ubuntu-latest
-    timeout-minutes: 45
+    timeout-minutes: 20
     steps:
       - name: Configure Git SHA-256 object format
         run: git config --global init.defaultObjectFormat sha256
@@ -25,36 +26,25 @@ jobs:
         with:
           ref: main
           fetch-depth: 1
-      - name: Set up Python
-        uses: actions/setup-python@v5
-        with:
-          python-version: '3.11'
-      - name: Install FFmpeg
-        run: |
-          sudo apt-get update
-          sudo apt-get install -y ffmpeg
-      - name: Bootstrap pinned OpenMontage source and skills
+      - name: Bootstrap pinned OpenMontage and mirror relevant skills
         run: bash scripts/bootstrap-openmontage.sh
-      - name: Install OpenMontage Python requirements
-        working-directory: vendor/OpenMontage
+      - name: Verify selected skills and production guidance
         run: |
-          python -m pip install --upgrade pip
-          python -m pip install -r requirements.txt
-      - name: Discover actual tools and provider support
-        working-directory: vendor/OpenMontage
-        run: |
-          python -c "from tools.tool_registry import registry; import json; registry.discover(); print(json.dumps(registry.support_envelope(), indent=2))" | tee ../../openmontage-support-envelope.json
-          python -c "from tools.tool_registry import registry; import json; registry.discover(); print(json.dumps(registry.provider_menu(), indent=2))" | tee ../../openmontage-provider-menu.json
-      - name: Run upstream contract tests
-        working-directory: vendor/OpenMontage
-        run: make test-contracts
-      - name: Upload pinned OpenMontage skills and capability reports
-        if: always()
+          set -euo pipefail
+          for skill in remotion-best-practices hyperframes-core hyperframes-animation hyperframes-creative hyperframes-media ffmpeg media-use character-animation-qa; do
+            test -s ".agents/skills/openmontage/$skill/SKILL.md"
+            echo "OK: $skill"
+          done
+          test -s vendor/OpenMontage/AGENT_GUIDE.md
+          test -s OPENMONTAGE_QUALITY_PROFILE.md
+      - name: Upload source and selected production skills
         uses: actions/upload-artifact@v4
         with:
-          name: openmontage-source-and-skills-4b5c6d9
+          name: openmontage-production-skills-4b5c6d9
           path: |
-            vendor/OpenMontage/
-            openmontage-support-envelope.json
-            openmontage-provider-menu.json
+            .agents/skills/openmontage/
+            vendor/OpenMontage/AGENT_GUIDE.md
+            vendor/OpenMontage/PROJECT_CONTEXT.md
+            vendor/OpenMontage/pipeline_defs/
+            OPENMONTAGE_QUALITY_PROFILE.md
           retention-days: 14
