@@ -3,6 +3,13 @@ name: Render full Bangla documentary
 on:
   push:
     branches: [main]
+    paths:
+      - 'src/**'
+      - 'content/**'
+      - 'scripts/voice-full.sh'
+      - 'package.json'
+      - 'package-lock.json'
+      - '.github/workflows/render-full-documentary.yml'
   workflow_dispatch:
 
 permissions:
