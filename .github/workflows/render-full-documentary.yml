@@ -23,7 +23,6 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: 22
-          cache: npm
       - name: Setup Python
         uses: actions/setup-python@v5
         with:
@@ -39,15 +38,15 @@ jobs:
         run: npx remotion browser ensure
       - name: Generate full Bangla narration
         run: bash scripts/voice-full.sh
-      - name: Render 16:9 full documentary
+      - name: Render 16:9 full documentary at 60 FPS
         run: npx remotion render src/index.ts AntikytheraFull out/antikythera-full-documentary.mp4 --codec=h264 --audio-codec=aac
       - name: Verify MP4
         run: |
-          test -s out/mahasthangarh-full-documentary.mp4
-          ffprobe -v error -show_entries format=duration,size -of default=noprint_wrappers=1 out/mahasthangarh-full-documentary.mp4
+          test -s out/antikythera-full-documentary.mp4
+          ffprobe -v error -show_entries format=duration,size:stream=r_frame_rate,width,height -of default=noprint_wrappers=1 out/antikythera-full-documentary.mp4
       - name: Upload final MP4
         uses: actions/upload-artifact@v4
         with:
           name: peculiar-artefact-antikythera-full-documentary
-          path: out/mahasthangarh-full-documentary.mp4
+          path: out/antikythera-full-documentary.mp4
           retention-days: 7
