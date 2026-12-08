@@ -1,0 +1,49 @@
+name: Render full Bangla documentary
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  render-full-documentary:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Install Bengali fonts and system tools
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg fonts-noto-core fonts-noto-extra fonts-freefont-ttf
+          fc-cache -f
+      - name: Install Node dependencies
+        run: npm install
+      - name: Ensure Remotion browser
+        run: npx remotion browser ensure
+      - name: Generate full Bangla narration
+        run: bash scripts/voice-full.sh
+      - name: Render 16:9 full documentary
+        run: npx remotion render src/index.ts MahasthangarhFull out/mahasthangarh-full-documentary.mp4 --codec=h264 --audio-codec=aac
+      - name: Verify MP4
+        run: |
+          test -s out/mahasthangarh-full-documentary.mp4
+          ffprobe -v error -show_entries format=duration,size -of default=noprint_wrappers=1 out/mahasthangarh-full-documentary.mp4
+      - name: Upload final MP4
+        uses: actions/upload-artifact@v4
+        with:
+          name: peculiar-artefact-full-documentary
+          path: out/mahasthangarh-full-documentary.mp4
+          retention-days: 7
