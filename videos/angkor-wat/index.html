@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <title>Angkor Wat — Documentary Skeleton</title>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
+    <style>
+      * { box-sizing: border-box; }
+      body { margin: 0; background: #090d12; color: #f4f0e8; font-family: Inter, Arial, sans-serif; }
+      #root { position: relative; width: 1920px; height: 1080px; overflow: hidden; background: radial-gradient(ellipse at 50% 40%, #26352f 0%, #101a1a 45%, #090d12 100%); }
+      .clip { position: absolute; inset: 0; display: grid; place-items: center; }
+      .eyebrow { font-size: 24px; letter-spacing: 0.32em; text-transform: uppercase; color: #d1b77b; }
+      h1 { max-width: 1450px; margin: 26px 0; font-family: Georgia, serif; font-size: 112px; line-height: 1.02; font-weight: 500; text-align: center; }
+      .sub { font-size: 30px; color: #c4c8c2; letter-spacing: 0.08em; }
+      .rule { width: 180px; height: 2px; background: #c6a86a; margin: 26px auto; }
+      .placeholder { position: absolute; left: 72px; bottom: 58px; color: #aab0a8; font-size: 16px; letter-spacing: 0.14em; text-transform: uppercase; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="angkor-title" data-width="1920" data-height="1080" data-duration="8">
+      <section id="title-card" class="clip" data-start="0" data-duration="8" data-track-index="1">
+        <div style="text-align:center">
+          <div class="eyebrow" id="eyebrow">The Lost Capital of the Khmer Empire</div>
+          <div class="rule" id="rule"></div>
+          <h1 id="title">ANGKOR<br/>WAT</h1>
+          <div class="sub" id="subtitle">A story written in stone, water and time</div>
+        </div>
+        <div class="placeholder">Documentary opening · visual development skeleton</div>
+      </section>
+    </div>
+    <script>
+      window.__timelines = window.__timelines || {};
+      const tl = gsap.timeline({ paused: true });
+      tl.from("#eyebrow", { y: 24, opacity: 0, duration: 0.8, ease: "power3.out" }, 0.4)
+        .from("#rule", { scaleX: 0, transformOrigin: "center", duration: 0.7, ease: "power2.out" }, 0.9)
+        .from("#title", { y: 70, opacity: 0, duration: 1.1, ease: "power3.out" }, 1.15)
+        .from("#subtitle", { y: 20, opacity: 0, duration: 0.8, ease: "power2.out" }, 1.9);
+      window.__timelines["angkor-title"] = tl;
+    </script>
+  </body>
+</html>
