@@ -13,10 +13,13 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
-      - name: Checkout repository
-        uses: actions/checkout@v4
-        with:
-          ref: main
+      - name: Download latest main branch source
+        run: |
+          curl -fL https://codeload.github.com/srssakib/gaur-1575-video/zip/refs/heads/main -o source.zip
+          unzip -q source.zip
+          shopt -s dotglob
+          mv gaur-1575-video-main/* .
+          rm -rf gaur-1575-video-main source.zip
       - name: Setup Node
         uses: actions/setup-node@v4
         with:
