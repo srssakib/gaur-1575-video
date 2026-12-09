@@ -1,0 +1,36 @@
+name: Free documentary stack preflight
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'FREE_DOCUMENTARY_STACK.md'
+      - 'scripts/setup-free-stack.ps1'
+      - 'scripts/preflight-free-stack.ps1'
+      - 'videos/**/ASSET_LEDGER.csv'
+      - '.github/workflows/free-stack-preflight.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify production documents and asset ledgers
+        shell: bash
+        run: |
+          test -s FREE_DOCUMENTARY_STACK.md
+          test -s scripts/setup-free-stack.ps1
+          test -s scripts/preflight-free-stack.ps1
+          python - <<'PY'
+          import csv, pathlib
+          for p in pathlib.Path("videos").glob("*/ASSET_LEDGER.csv"):
+              with p.open(newline="", encoding="utf-8") as f:
+                  rows=list(csv.DictReader(f))
+              print(f"{p}: {len(rows)} logged assets")
+          print("Free-stack documentation and ledgers verified.")
+          PY
+      - name: Verify FFmpeg availability on CI runner
+        run: |
+          ffmpeg -version | head -n 1
+          ffprobe -version | head -n 1
