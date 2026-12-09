@@ -46,6 +46,7 @@ const Ship: React.FC<{x:number;y:number;scale:number;tilt:number;broken?:boolean
 const Visual: React.FC<{kind:string;frame:number;progress:number}> = ({kind,frame,progress}) => {
  const bob=Math.sin(frame/37)*15, sway=Math.sin(frame/70)*7;
  const gold='#d5ad72';
+ const ice='#dce9e7';
  if(kind==='storm'||kind==='ship'||kind==='sinking'||kind==='yelcho'){
    return <svg viewBox="0 0 1920 1080" preserveAspectRatio="xMidYMid slice" style={{width:'100%',height:'100%'}}>
     <defs><linearGradient id="sea" x2="0" y2="1"><stop stopColor="#183946"/><stop offset=".55" stopColor="#0b202b"/><stop offset="1" stopColor="#020b11"/></linearGradient><radialGradient id="glow"><stop stopColor="#c6d7d1" stopOpacity=".5"/><stop offset="1" stopColor="#c6d7d1" stopOpacity="0"/></radialGradient></defs>
