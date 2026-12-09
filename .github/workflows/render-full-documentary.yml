@@ -2,7 +2,7 @@ name: Render Shackleton 15-minute documentary
 on:
   push:
     branches: [main]
-    paths: ['src/**', 'content/**', 'scripts/voice-full.sh', 'package.json', 'package-lock.json', '.github/workflows/render-full-documentary.yml']
+    paths: ['src/**', 'content/**', 'scripts/voice-full.sh', 'scripts/qa-video.sh', 'package.json', 'package-lock.json', '.github/workflows/render-full-documentary.yml']
   workflow_dispatch:
 permissions: {contents: read}
 jobs:
