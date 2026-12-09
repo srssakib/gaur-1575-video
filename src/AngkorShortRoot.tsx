@@ -1,0 +1,2 @@
+import React from 'react'; import {Composition} from 'remotion'; import {AngkorShort} from './AngkorShort';
+export const AngkorShortRoot:React.FC=()=> <Composition id="AngkorWatShort30" component={AngkorShort} durationInFrames={1800} fps={60} width={1080} height={1920}/>;

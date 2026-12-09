@@ -1,0 +1,65 @@
+name: Render Angkor Wat 30s Short
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'src/AngkorShort.tsx'
+      - 'src/AngkorShortRoot.tsx'
+      - 'scripts/voice-angkor-short.sh'
+      - '.github/workflows/render-angkor-short.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - name: Configure Git SHA-256 object format
+        run: git config --global init.defaultObjectFormat sha256
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 1
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Install FFmpeg and fonts
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg fonts-liberation
+          fc-cache -f
+      - name: Install project dependencies
+        run: npm install --no-audit --no-fund
+      - name: Register short composition
+        run: |
+          cat > src/index-short.ts <<'EOF'
+          import {registerRoot} from 'remotion';
+          import {AngkorShortRoot} from './AngkorShortRoot';
+          registerRoot(AngkorShortRoot);
+          EOF
+          npx remotion compositions src/index-short.ts
+      - name: Generate English narration
+        run: bash scripts/voice-angkor-short.sh
+      - name: Render vertical 1080p 60fps Short
+        run: npx remotion render src/index-short.ts AngkorWatShort30 out/angkor-wat-30s-short.mp4 --codec=h264 --audio-codec=aac --crf=18
+      - name: Validate output
+        run: |
+          test -s out/angkor-wat-30s-short.mp4
+          python - <<'PY'
+          import json,subprocess
+          p=json.loads(subprocess.check_output(['ffprobe','-v','error','-select_streams','v:0','-show_entries','stream=width,height,r_frame_rate','-show_entries','format=duration','-of','json','out/angkor-wat-30s-short.mp4'],text=True))
+          s=p['streams'][0]; d=float(p['format']['duration'])
+          assert (s['width'],s['height'],s['r_frame_rate'])==(1080,1920,'60/1'),s
+          assert 29.8<=d<=30.2,d
+          subprocess.run(['ffmpeg','-v','error','-i','out/angkor-wat-30s-short.mp4','-f','null','-'],check=True)
+          print(f"PASS: {d:.2f}s, 1080x1920, 60fps, full decode")
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: angkor-wat-30s-short
+          path: out/angkor-wat-30s-short.mp4
+          retention-days: 7
