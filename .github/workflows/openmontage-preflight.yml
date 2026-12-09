@@ -1,4 +1,4 @@
-name: OpenMontage source and skills preflight
+name: OpenMontage full toolchain preflight
 
 on:
   push:
@@ -17,7 +17,7 @@ permissions:
 jobs:
   bootstrap-and-check:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 35
     steps:
       - name: Configure Git SHA-256 object format
         run: git config --global init.defaultObjectFormat sha256
@@ -26,9 +26,61 @@ jobs:
         with:
           ref: main
           fetch-depth: 1
-      - name: Bootstrap pinned OpenMontage and mirror relevant skills
+      - name: Bootstrap pinned OpenMontage source and skills
         run: bash scripts/bootstrap-openmontage.sh
-      - name: Verify selected skills and production guidance
+      - name: Setup supported Node runtime
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22.23.4
+          cache: npm
+          cache-dependency-path: vendor/OpenMontage/remotion-composer/package-lock.json
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Install system media tools
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg make
+          ffmpeg -version | head -n 1
+          node --version
+          npm --version
+          python --version
+      - name: Install OpenMontage core tools and runtimes
+        working-directory: vendor/OpenMontage
+        run: make setup
+      - name: Discover actual tools and provider availability
+        working-directory: vendor/OpenMontage
+        run: |
+          mkdir -p ../../out/openmontage
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          from tools.tool_registry import registry
+          registry.discover()
+          report = {
+              "tools": registry.list_all(),
+              "available": [t.name for t in registry.get_available()],
+              "unavailable": [t.name for t in registry.get_unavailable()],
+              "support_envelope": registry.support_envelope(),
+              "provider_menu": registry.provider_menu(),
+          }
+          Path("../../out/openmontage/tool-preflight.json").write_text(
+              json.dumps(report, indent=2, default=str), encoding="utf-8"
+          )
+          print(json.dumps({
+              "total_tools": len(report["tools"]),
+              "available_tools": len(report["available"]),
+              "unavailable_tools": len(report["unavailable"]),
+          }, indent=2))
+          print(json.dumps(report["support_envelope"], indent=2, default=str))
+          PY
+      - name: Run OpenMontage contract tests
+        working-directory: vendor/OpenMontage
+        run: |
+          python -m pip install -r requirements-dev.txt
+          make test-contracts
+      - name: Verify selected production skills and pipeline manifests
         run: |
           set -euo pipefail
           for skill in remotion-best-practices hyperframes-core hyperframes-animation hyperframes-creative hyperframes-media ffmpeg media-use character-animation-qa; do
@@ -36,15 +88,20 @@ jobs:
             echo "OK: $skill"
           done
           test -s vendor/OpenMontage/AGENT_GUIDE.md
+          test -d vendor/OpenMontage/pipeline_defs
+          find vendor/OpenMontage/pipeline_defs -maxdepth 1 -type f -name '*.yaml' -print
           test -s OPENMONTAGE_QUALITY_PROFILE.md
-      - name: Upload source and selected production skills
+      - name: Upload verified OpenMontage toolchain report and production references
         uses: actions/upload-artifact@v4
         with:
-          name: openmontage-production-skills-4b5c6d9
+          name: openmontage-toolchain-preflight
           path: |
+            out/openmontage/tool-preflight.json
             .agents/skills/openmontage/
             vendor/OpenMontage/AGENT_GUIDE.md
             vendor/OpenMontage/PROJECT_CONTEXT.md
             vendor/OpenMontage/pipeline_defs/
+            vendor/OpenMontage/skills/pipelines/
+            vendor/OpenMontage/skills/meta/
             OPENMONTAGE_QUALITY_PROFILE.md
           retention-days: 14
