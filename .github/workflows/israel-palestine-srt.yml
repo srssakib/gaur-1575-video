@@ -5,6 +5,7 @@ on:
     branches: [main]
     paths:
       - '.github/workflows/israel-palestine-srt.yml'
+      - 'subtitle-trigger.txt'
 permissions:
   contents: read
 jobs:
