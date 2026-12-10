@@ -1,33 +1,30 @@
-# Scene patterns (story structure, not object artwork)
+# সিন-প্যাটার্ন (কাঠামো; বস্তু নয়)
 
-Read this when translating narration into storyboard beats. The central subject must be drawn from the narration; annotations follow the illustration. Use a screen/device frame only when the narration discusses a screen or app.
+**কখন পড়বে:** ভয়েসের বাক্যকে দৃশ্যে অনুবাদ করার সময়। প্যাটার্ন শুধু **কাঠামো** দেয়; "মূল বস্তু" মানে ভয়েসের বিষয়ের কেন্দ্রীয় আঁকা বস্তু (illustration-kit.md থেকে, মানুষ/ভবন/যন্ত্র যা-ই মানায়)। প্রতিটা প্যাটার্নে ছবি আগে, টীকা (চিপ/কার্ড/লেবেল) পরে। ডিভাইস/স্ক্রিন-ফ্রেম শুধু তখন, যখন ভয়েসে স্ক্রিন বা অ্যাপের কথা। সময় = ভয়েসের cue থেকে আপেক্ষিক।
 
-| Pattern | Narration cue | Visual event |
+| # | ভয়েসে যা বলা হয় | দৃশ্যে যা ঘটে |
 |---|---|---|
-| Outcome first | Opens with a result, state, or question | Large full-stage hero object; reveal the correct/incorrect state; use one concise warning annotation only if narrated. |
-| Misconception correction | “It is not X or Y” | Bring in two or three mistaken illustrated objects; mark each as rejected; fade them and reveal the correct idea. |
-| Introduction | Introduces a new subject | Hero object alone, large and recognisable; name tag; transition into its detail. |
-| Step sequence | First/second/three stages | Activate a step tab; show the relevant environment and hero object; advance only on the spoken transition. |
-| One to many | One source creates many | Animate copies/dots spreading from the source; destination objects respond. |
-| Part breakdown | Divides a whole into parts | Split the hero into 3–5 components; label only values actually spoken. |
-| Exception | “But sometimes…” | Tilt or reframe the scene; introduce the narrated cause; show the resulting state. |
-| Cause to effect | Explains a causal chain | Draw a path from source through intermediate nodes to target; target responds when the path arrives. |
-| Ambiguity / layers | Distinguishes two levels | Show full-stage upper/lower layers, not generic cards; resolve the ambiguity through a morph. |
-| Big number / question | Emphasises a number or scale | Dim the stage; count the spoken number up; keep the question visible. |
-| Comparison | Compares two states or periods | Show matching left/right compositions, then a comparison curve only if supported by narration. |
-| Status spectrum | Good / mixed / bad states | Fill parts sequentially; use a clear legend; never imply an unspoken score. |
-| Alternative paths | Compares two approaches | Animate both routes; show consequences that are explicitly supported by the narration. |
-| Recap | Summarises key points | Fade the stage into three recap elements; highlight each as it is spoken. |
-| Callback | Returns to opening image | Recreate the opening composition; reveal how the audience's understanding has changed. |
-| Outro | Closing call to action | Use only the channel identity and CTA approved by the project owner. |
-| Mechanism | Something travels but meets an obstacle | Establish environment, source and target; animate the route, collision and resulting state. |
-| Inside view | Explains an internal process | Exterior object → cutaway/zoom → components illuminate in order → visible result. |
-| Human action | A person touches, holds, says, or operates something | Show a complete illustrated person/object moving; show the consequence on the target. |
-| Why it works / fails | Explains a contrast | Repeat the same action in two comparable scenes; make the narrated causal difference visible. |
+| P১ ফলাফল-আগে | শুরুতে ফলাফল/অবস্থা/প্রশ্ন বলে | মূল বস্তু বড় করে পূর্ণ-মঞ্চে বসে; ফলাফলের দৃশ্য (ঠিক/ভুল অংশ রঙে) দেখা যায়; সমস্যা বললে `bad` অংশ ও এক-লাইন অ্যালার্ট-চিপ |
+| P২ ভুল-ধারণা বাদ | "এটা X না, Y না" | দুই-তিনটা ভুল-ধারণার আঁকা বস্তু একে একে আসে; প্রতিটা শব্দ-সংকেতে ✕; শেষে সব ম্লান হয়ে সঠিক শব্দ/প্রশ্ন (`accent`, শিরোনাম-মাপে) মাঝখানে |
+| P৩ পরিচয় | "উত্তরটা এখানেই", নতুন বস্তুর পরিচয় | বস্তু একা, বড়, গ্লো সহ; ভেতরে ছোট প্রাণ-চিহ্ন; নাম-ট্যাগ; তারপর জুম-ইন পরের দৃশ্যে |
+| P৪ ধাপ-শুরু | "প্রথম/দ্বিতীয় ধাপ", "তিন ধাপে" | ট্যাব বার চালু; সক্রিয় ট্যাব `accent`; ধাপ-লেবেল; ধাপের পরিবেশ ফিরে আসে, নায়ক-বস্তু আসে |
+| P৫ এক→অনেক | একটা থেকে অনেক হয় | মূল বস্তু থেকে ডট/কপি বেরিয়ে ছড়ায় (১০–১৫টা, ৩ সেকেন্ডে); রিং-স্পন্দন; পৌঁছানো বস্তুতে সাড়া |
+| P৬ অংশ-ভাগ | ভাগ করে মাপা/গড়/উপাদান | বস্তু ৩–৫ অংশে ভাঙে (ভাজক + নম্বর-ব্যাজ), প্রতিটার পাশে মান-চিপ; খারাপ অংশে `bad` আভা |
+| P৭ ব্যতিক্রম | "কিন্তু কখনো কখনো…" | দৃশ্য কাত হয়ে পাশ-দেখায়; কারণ-বস্তুগুলো কোণ থেকে একে একে ঢোকে (ঘটনার জায়গা ভয়েসে বলা হলে সেটা আঁকো); শেষে `bad` স্ট্যাম্প |
+| P৮ কারণ→ফল | কারণ-ফলের শৃঙ্খল | উৎস-বস্তু কোণে; রেখা আঁকা হয় মাঝের নোডে, সেখান থেকে লক্ষ্যে; প্রতিটা তীরে শব্দ-সংকেত; ফল-বস্তু সাড়া দেয় |
+| P৯ স্তর | দুই স্তর/অস্পষ্টতা | পূর্ণ-মঞ্চে ওপর-নিচ পাশ-দেখা (প্যানেলে নয়): প্রতি স্তরে নিজের সারি ও আভা; মাঝে `?` ডট-মেঘ; ✕; তারপর মর্ফ করে সমাধান-দৃশ্যে |
+| P১০ বড়-সংখ্যা | একটা বড় সংখ্যা/প্রশ্ন | মঞ্চ ম্লান-ঝাপসা; কেন্দ্রে বড়-সংখ্যা কার্ড কাউন্ট-আপসহ (১.২s); নিচে খোলা প্রশ্ন-লেখা |
+| P১১ তুলনা | দুই অবস্থা/সময়ের তুলনা | বাঁ কার্ড (মিনি-দৃশ্য + বার + স্ট্যাম্প), তারপর ডান কার্ড একই কাঠামোয়; পরে কার্ভ-গ্রাফ ও "= তুলনা" |
+| P১২ অবস্থা-রং | ভালো/মাঝারি/খারাপ, যোগফল | অংশ একে একে `good`→`warn`→`bad` ভরে; লেজেন্ড রং আসার সাথে সাথে; যোগফল-পিল কাউন্ট-আপ, শেষে `good` গ্লো |
+| P১৩ বিকল্প-তুলনা | দুই পথ/উপায়, কোনটা ভালো | দুই বিকল্প দুই রঙে; প্রথমটায় সমস্যা বাড়ে, দ্বিতীয়টা উজ্জ্বল, প্রথমটা ধূসর; `good` টোস্ট |
+| P১৪ রিক্যাপ | "সংক্ষেপে তিনটা কথা" | মঞ্চ মিলিয়ে যায়; তিন কার্ড ভূত-সারি; ভয়েসের উল্লেখে একটা একটা `accent` হয় |
+| P১৫ কলব্যাক | শুরুর অবস্থায় ফেরা | শুরুর দৃশ্য আবার, এবার জুম-ইন করে ভেতরে ঢোকে; সমাধান-পথ `accent` রঙে আঁকে |
+| P১৬ আউট্রো | ফলো/শেয়ার/সাবস্ক্রাইব | আগের মঞ্চ ম্লান; ফলো-কার্ড; কার্সর-ক্লিক; "Following"; "শেয়ার করুন"; শেষ ১–২s স্থির-হোল্ড (মাইক্রো-মোশন সহ) |
+| P১৭ মেকানিজম | কিছু একটা কোথাও পৌঁছায়, কিন্তু পথে বাধা/ভুল | ১) পরিবেশ ওঠে (বড় বাধা-বস্তু, অসম উচ্চতায়); ২) নায়ক ও উৎস-বস্তু আসে; ৩) সংকেত-রেখা ছোটে; ৪) বাধায় ঠেকে, ঠেকার বিন্দুতে রিং-পালস, রেখা বাঁকে; ৫) ভুল-ফল: ভূত-বস্তু + মাত্রা-পিল; ৬) প্রয়োজনে `bad`/`warn` ট্যাগ। চিপ শুধু ৫–৬-এ |
+| P১৮ ভেতরে কীভাবে কাজ করে | "ভেতরে এটা ঘটে" | বাইরের আঁকা বস্তু → কাটা-ছবি/জুম-ইন → ভেতরের উপাদান একে একে আলো (`lit`) → ধাপ-রেখা → ফলাফল-বস্তু সাড়া |
+| P১৯ মানুষ কিছু করে | কেউ কিছু করে (ছোঁয়, ধরে, বলে, চালায়) | মানুষ-আইকন পুরোটা সরে এসে দাঁড়ায়/ঝুঁকে (ভঙ্গি-রূপ বদল সম্ভব, অঙ্গ আলাদা নড়ে না); ক্রিয়ার ফল বস্তুতে দেখা যায় (সাড়া); ফলাফল চিপ/কার্ডে |
+| P২০ কেন কাজ করে/করে না | তুলনা করে কারণ বোঝায় | একই ক্রিয়া দুই বস্তুতে পাশাপাশি; একটায় সাড়া, অন্যটায় নেই; কারণ-উপাদান (ভেতরের অংশ) কাটা-ছবিতে ফুটে ওঠে; রঙে পার্থক্য |
 
-## Beat density
-- Aim for a meaningful illustrated event every 2–4 seconds when narration supports it; a new label alone is not a new event.
-- Caption chunks may update more frequently.
-- Major scene changes generally span 8–20 seconds.
-- Add or remove elements within a scene to maintain visual progression.
-- If no pattern fits, map narration nouns to drawn objects, verbs to motion/reaction, numbers to counters, and stated good/bad states to consistent semantic colours.
+**বিট-ঘনত্ব:** প্রতি ২–৪ সেকেন্ডে একটা নতুন **আঁকা-ঘটনা** (শুধু নতুন চিপ আসা নয়); ক্যাপশন-চাঙ্ক ১–১.৫s; বড় সিন-বদল ৮–২০s; একই দৃশ্যের ভেতরে উপাদান যোগ-বিয়োগ হয়।
+
+**কোনো প্যাটার্ন না মিললে:** নতুন বানাও: ভয়েসের বিশেষ্যকে আঁকা বস্তুতে (ইলাস্ট্রেশন-কিট), ক্রিয়াকে গতি ও সাড়ায়, সংখ্যাকে চিপ/কাউন্টারে, ভালো-খারাপকে রঙে অনুবাদ করো।
