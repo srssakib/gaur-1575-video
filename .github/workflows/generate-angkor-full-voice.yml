@@ -1,0 +1,44 @@
+name: Generate full Angkor documentary voice and subtitles
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  voice-and-subtitles:
+    runs-on: ubuntu-latest
+    timeout-minutes: 360
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+          cache: pip
+      - name: Install FFmpeg
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg
+      - name: Install free TTS and speech recognition tools
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install edge-tts faster-whisper
+      - name: Generate full English narration and audio-timed SRT
+        run: python scripts/create-angkor-voice.py
+      - name: Verify deliverables
+        run: |
+          test -s out/angkor-wat-full-voiceover.mp3
+          test -s out/angkor-wat-full-voiceover.srt
+          ffprobe -v error -show_entries format=duration -of default=noprint_wrappers=1:nokey=1 out/angkor-wat-full-voiceover.mp3
+          echo "Subtitle cue count:"
+          grep -c -- '-->' out/angkor-wat-full-voiceover.srt
+      - name: Upload audio and subtitles
+        uses: actions/upload-artifact@v4
+        with:
+          name: angkor-wat-full-49min-audio-and-srt
+          path: |
+            out/angkor-wat-full-voiceover.mp3
+            out/angkor-wat-full-voiceover.srt
+          retention-days: 30
