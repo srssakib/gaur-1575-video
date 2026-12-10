@@ -42,7 +42,7 @@ jobs:
         with:
           name: israel-palestine-full-story-audio
           repository: ${{ github.repository }}
-          run-id: ${{ inputs.audio_run_id }}
+          run-id: ${{ inputs.audio_run_id || '48636408845' }}
           github-token: ${{ github.token }}
           path: incoming/audio
       - name: Download timed subtitles
@@ -50,7 +50,7 @@ jobs:
         with:
           name: israel-palestine-full-story-srt
           repository: ${{ github.repository }}
-          run-id: ${{ inputs.srt_run_id }}
+          run-id: ${{ inputs.srt_run_id || '48639655479' }}
           github-token: ${{ github.token }}
           path: incoming/subtitles
       - name: Prepare Remotion media and synchronized timeline
