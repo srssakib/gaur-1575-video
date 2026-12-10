@@ -37,7 +37,7 @@ jobs:
           import edge_tts
 
           source = Path('content/israel-palestine-10min.txt').read_text(encoding='utf-8')
-          paragraphs = [re.sub(r'\\s+', ' ', p).strip() for p in source.split('\\n\\n')]
+          paragraphs = [re.sub(r'\s+', ' ', p).strip() for p in source.split('\n\n')]
           paragraphs = [p for p in paragraphs if p and not p.startswith('#')]
           chunks, current = [], ''
           for paragraph in paragraphs:
@@ -110,9 +110,9 @@ jobs:
                   cues.append((group[0][0], group[-1][1], ' '.join(x[2] for x in group)))
 
               srt = out / 'israel-palestine-full-story.srt'
-              with srt.open('w', encoding='utf-8-sig', newline='\\n') as f:
+              with srt.open('w', encoding='utf-8-sig', newline='\n') as f:
                   for n, (start, end, text) in enumerate(cues, 1):
-                      f.write(f'{n}\\n{stamp(start)} --> {stamp(end)}\\n{text}\\n\\n')
+                      f.write(f'{n}\n{stamp(start)} --> {stamp(end)}\n{text}\n\n')
               print(f'SRT cues: {len(cues)}')
               print(f'Words timed: {len(all_words)}')
               print(f'Estimated full runtime: {timeline/60:.2f} minutes')
