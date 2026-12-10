@@ -1,0 +1,65 @@
+name: Cloud documentary toolchain setup
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'scripts/setup-cloud-stack.sh'
+      - 'scripts/preflight-cloud-stack.sh'
+      - '.github/workflows/cloud-production-setup.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  install-and-check:
+    name: Install free tools on temporary GitHub runner
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    steps:
+      - name: Install editing, animation and QA tools
+        run: |
+          chmod +x scripts/setup-cloud-stack.sh scripts/preflight-cloud-stack.sh 2>/dev/null || true
+          cat > /tmp/setup-cloud-stack.sh <<'SCRIPT'
+          #!/usr/bin/env bash
+          set -Eeuo pipefail
+          sudo apt-get update
+          sudo DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends ffmpeg blender kdenlive audacity gimp mediainfo python3 python3-venv python3-pip pipx git curl jq
+          if ! command -v node >/dev/null 2>&1 || [[ "$(node -p 'Number(process.versions.node.split(".")[0])')" -lt 22 ]]; then
+            curl -fsSL https://deb.nodesource.com/setup_22.x | sudo -E bash -
+            sudo apt-get install -y nodejs
+          fi
+          pipx install piper-tts || echo "Piper CLI unavailable; optional step skipped."
+          SCRIPT
+          bash /tmp/setup-cloud-stack.sh
+      - name: Verify installed tools
+        run: |
+          set -e
+          for cmd in ffmpeg ffprobe blender kdenlive audacity gimp mediainfo python3 node npm; do
+            command -v "$cmd"
+            "$cmd" --version 2>&1 | head -n 1 || true
+          done
+          if command -v piper >/dev/null 2>&1; then piper --help | head -n 2; else echo "Piper optional: not installed"; fi
+      - name: Save environment report
+        if: always()
+        run: |
+          mkdir -p "$RUNNER_TEMP/toolchain-report"
+          {
+            echo "GitHub Actions Ubuntu 24.04 toolchain report"
+            echo "Runner is temporary; installed packages disappear after this job."
+            for cmd in ffmpeg ffprobe blender kdenlive audacity gimp mediainfo python3 node npm piper; do
+              if command -v "$cmd" >/dev/null 2>&1; then
+                echo "$cmd: $("$cmd" --version 2>&1 | head -n 1)"
+              else
+                echo "$cmd: NOT AVAILABLE"
+              fi
+            done
+          } > "$RUNNER_TEMP/toolchain-report/versions.txt"
+      - name: Upload environment report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: cloud-toolchain-report
+          path: ${{ runner.temp }}/toolchain-report/versions.txt
+          if-no-files-found: warn
