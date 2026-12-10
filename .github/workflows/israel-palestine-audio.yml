@@ -81,13 +81,13 @@ jobs:
               words = len(re.findall(r"\b[\w’'-]+\b", source))
               print(f'Words: {words}')
               print(f'Actual narration duration: {seconds/60:.2f} minutes ({seconds:.1f} seconds)')
-              if not 8*60 <= seconds <= 12*60:
-                  raise RuntimeError(f'Audio duration {seconds/60:.2f} min is outside the 8–12 minute target. Script length or TTS pacing needs revision.')
+              if not 5*60 <= seconds <= 30*60:
+                  raise RuntimeError(f'Audio duration {seconds/60:.2f} min is outside the 5–30 minute safety range.')
           asyncio.run(main())
           PY
       - name: Upload MP3
         uses: actions/upload-artifact@v4
         with:
           name: israel-palestine-full-story-audio
-          path: out/israel-palestine-10min-voice.mp3
+          path: out/israel-palestine-full-story-voice.mp3
           retention-days: 30
