@@ -1,0 +1,122 @@
+name: Generate timed SRT subtitles
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  generate-srt:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - name: Configure Git SHA-256 object format
+        run: git config --global init.defaultObjectFormat sha256
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Install FFmpeg and TTS
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg
+          python -m pip install --upgrade pip
+          python -m pip install edge-tts
+      - name: Generate word-timed SRT
+        run: |
+          python - <<'PY'
+          import asyncio, re, subprocess
+          from pathlib import Path
+          import edge_tts
+
+          source = Path('content/israel-palestine-10min.txt').read_text(encoding='utf-8')
+          paragraphs = [re.sub(r'\\s+', ' ', p).strip() for p in source.split('\\n\\n')]
+          paragraphs = [p for p in paragraphs if p and not p.startswith('#')]
+          chunks, current = [], ''
+          for paragraph in paragraphs:
+              candidate = (current + ' ' + paragraph).strip()
+              if len(candidate) > 2600 and current:
+                  chunks.append(current)
+                  current = paragraph
+              else:
+                  current = candidate
+          if current:
+              chunks.append(current)
+
+          def duration(path):
+              value = subprocess.check_output([
+                  'ffprobe','-v','error','-show_entries','format=duration',
+                  '-of','default=noprint_wrappers=1:nokey=1',str(path)
+              ], text=True)
+              return float(value.strip())
+
+          def stamp(seconds):
+              ms = max(0, round(seconds * 1000))
+              h, ms = divmod(ms, 3600000)
+              m, ms = divmod(ms, 60000)
+              s, ms = divmod(ms, 1000)
+              return f'{h:02}:{m:02}:{s:02},{ms:03}'
+
+          async def main():
+              out = Path('out')
+              out.mkdir(exist_ok=True)
+              all_words = []
+              timeline = 0.0
+              for i, chunk in enumerate(chunks, 1):
+                  target = out / f'part-{i:02d}.mp3'
+                  tts = edge_tts.Communicate(
+                      chunk, voice='en-US-ChristopherNeural',
+                      rate='-18%', pitch='-1Hz'
+                  )
+                  boundaries = []
+                  with target.open('wb') as audio:
+                      async for item in tts.stream():
+                          if item['type'] == 'audio':
+                              audio.write(item['data'])
+                          elif item['type'] == 'WordBoundary':
+                              boundaries.append(item)
+                  if not target.exists() or target.stat().st_size < 5000:
+                      raise RuntimeError(f'Audio chunk {i} was not generated')
+                  if not boundaries:
+                      raise RuntimeError(f'No word timing data received for chunk {i}')
+                  for b in boundaries:
+                      start = timeline + b['offset'] / 10_000_000
+                      end = start + b['duration'] / 10_000_000
+                      word = b['text'].strip()
+                      if word:
+                          all_words.append((start, end, word))
+                  timeline += duration(target)
+                  print(f'Captured word timings for chunk {i}/{len(chunks)}')
+
+              if not all_words:
+                  raise RuntimeError('No subtitle words were captured')
+
+              cues = []
+              group = []
+              for item in all_words:
+                  group.append(item)
+                  text = ' '.join(x[2] for x in group)
+                  if len(group) >= 8 or re.search(r'[.!?][”\'”)]?$', group[-1][2]):
+                      cues.append((group[0][0], group[-1][1], text))
+                      group = []
+              if group:
+                  cues.append((group[0][0], group[-1][1], ' '.join(x[2] for x in group)))
+
+              srt = out / 'israel-palestine-full-story.srt'
+              with srt.open('w', encoding='utf-8-sig', newline='\\n') as f:
+                  for n, (start, end, text) in enumerate(cues, 1):
+                      f.write(f'{n}\\n{stamp(start)} --> {stamp(end)}\\n{text}\\n\\n')
+              print(f'SRT cues: {len(cues)}')
+              print(f'Words timed: {len(all_words)}')
+              print(f'Estimated full runtime: {timeline/60:.2f} minutes')
+              print(f'Created: {srt}')
+          asyncio.run(main())
+          PY
+      - name: Upload SRT
+        uses: actions/upload-artifact@v4
+        with:
+          name: israel-palestine-full-story-srt
+          path: out/israel-palestine-full-story.srt
+          retention-days: 30
