@@ -1,0 +1,101 @@
+name: Render Israel Palestine documentary with Remotion
+on:
+  workflow_dispatch:
+    inputs:
+      audio_run_id:
+        description: Successful narration workflow run ID
+        required: true
+        default: '48636408845'
+      srt_run_id:
+        description: Successful timed SRT workflow run ID
+        required: true
+        default: '48639655479'
+permissions:
+  contents: read
+  actions: read
+jobs:
+  render-israel-palestine:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    steps:
+      - name: Configure Git SHA-256 object format
+        run: git config --global init.defaultObjectFormat sha256
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Install FFmpeg and fonts
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg fonts-liberation fonts-noto-core
+          fc-cache -f
+      - name: Install Remotion dependencies
+        run: npm install --no-audit --no-fund
+      - name: Download narration audio
+        uses: actions/download-artifact@v4
+        with:
+          name: israel-palestine-full-story-audio
+          repository: ${{ github.repository }}
+          run-id: ${{ inputs.audio_run_id }}
+          github-token: ${{ github.token }}
+          path: incoming/audio
+      - name: Download timed subtitles
+        uses: actions/download-artifact@v4
+        with:
+          name: israel-palestine-full-story-srt
+          repository: ${{ github.repository }}
+          run-id: ${{ inputs.srt_run_id }}
+          github-token: ${{ github.token }}
+          path: incoming/subtitles
+      - name: Prepare Remotion media and synchronized timeline
+        run: |
+          mkdir -p public src out
+          AUDIO="$(find incoming/audio -type f -name '*.mp3' | head -n 1)"
+          SRT="$(find incoming/subtitles -type f -name '*.srt' | head -n 1)"
+          test -n "$AUDIO" && test -s "$AUDIO"
+          test -n "$SRT" && test -s "$SRT"
+          cp "$AUDIO" public/israel-palestine-full-story-voice.mp3
+          DURATION="$(ffprobe -v error -show_entries format=duration -of default=noprint_wrappers=1:nokey=1 public/israel-palestine-full-story-voice.mp3)"
+          DURATION="$DURATION" SRT="$SRT" node --input-type=module <<'NODE'
+          import fs from 'node:fs';
+          const duration = Number(process.env.DURATION);
+          const raw = fs.readFileSync(process.env.SRT, 'utf8').replace(/^\uFEFF/, '');
+          const toSeconds = (s) => {
+            const [h,m,rest] = s.split(':');
+            const [sec,ms] = rest.split(',');
+            return Number(h)*3600 + Number(m)*60 + Number(sec) + Number(ms)/1000;
+          };
+          const cues = raw.trim().split(/\r?\n\s*\r?\n/).map((block) => {
+            const lines = block.split(/\r?\n/);
+            const time = lines.find((line) => line.includes('-->'));
+            if (!time) return null;
+            const [start,end] = time.split('-->').map((v) => v.trim());
+            const text = lines.slice(lines.indexOf(time)+1).join(' ').trim();
+            return {start:toSeconds(start),end:toSeconds(end),text};
+          }).filter((cue) => cue && cue.text && cue.end > cue.start);
+          if (!cues.length) throw new Error('Subtitle file parsed to zero cues');
+          fs.writeFileSync('src/israel-palestine-captions.json', JSON.stringify(cues));
+          fs.writeFileSync('src/israel-palestine-meta.json', JSON.stringify({durationInFrames:Math.ceil(duration*60)}));
+          console.log(`Narration: ${(duration/60).toFixed(2)} min; subtitle cues: ${cues.length}; frames: ${Math.ceil(duration*60)}`);
+          NODE
+      - name: Validate Remotion composition
+        run: npx remotion compositions src/index.ts
+      - name: Render full documentary in 1080p 60fps
+        run: npx remotion render src/index.ts IsraelPalestine out/israel-palestine-documentary.mp4 --codec=h264 --audio-codec=aac --crf=17 --jpeg-quality=95
+      - name: Verify rendered MP4
+        run: |
+          test -s out/israel-palestine-documentary.mp4
+          ffprobe -v error -show_entries stream=codec_name,width,height,r_frame_rate -show_entries format=duration -of json out/israel-palestine-documentary.mp4 | tee out/verification.json
+          ffmpeg -v error -i out/israel-palestine-documentary.mp4 -f null -
+      - name: Upload verified documentary
+        uses: actions/upload-artifact@v4
+        with:
+          name: israel-palestine-remotion-documentary
+          path: |
+            out/israel-palestine-documentary.mp4
+            out/verification.json
+          retention-days: 14
