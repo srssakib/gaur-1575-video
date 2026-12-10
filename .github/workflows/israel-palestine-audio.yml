@@ -1,0 +1,91 @@
+name: Generate Israel Palestine documentary voice
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'content/israel-palestine-10min.txt'
+      - '.github/workflows/israel-palestine-audio.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  generate-audio:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Install FFmpeg and free TTS
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg
+          python -m pip install --upgrade pip
+          python -m pip install edge-tts
+      - name: Generate narration
+        run: |
+          python - <<'PY'
+          import asyncio, re, subprocess
+          from pathlib import Path
+          import edge_tts
+
+          source = Path('content/israel-palestine-10min.txt').read_text(encoding='utf-8')
+          paragraphs = [re.sub(r'\s+', ' ', p).strip() for p in source.split('\n\n')]
+          paragraphs = [p for p in paragraphs if p and not p.startswith('#')]
+          chunks, current = [], ''
+          for paragraph in paragraphs:
+              candidate = (current + ' ' + paragraph).strip()
+              if len(candidate) > 2600 and current:
+                  chunks.append(current)
+                  current = paragraph
+              else:
+                  current = candidate
+          if current:
+              chunks.append(current)
+          if not chunks:
+              raise SystemExit('No narration text found')
+
+          async def main():
+              out = Path('out')
+              parts = out / 'voice_parts'
+              parts.mkdir(parents=True, exist_ok=True)
+              files = []
+              for i, chunk in enumerate(chunks, 1):
+                  target = parts / f'part-{i:02d}.mp3'
+                  tts = edge_tts.Communicate(
+                      chunk,
+                      voice='en-US-ChristopherNeural',
+                      rate='-18%',
+                      pitch='-1Hz'
+                  )
+                  await tts.save(str(target))
+                  if not target.exists() or target.stat().st_size < 5000:
+                      raise RuntimeError(f'TTS chunk {i} is empty')
+                  files.append(target)
+                  print(f'Generated audio part {i}/{len(chunks)}')
+              concat = out / 'concat.txt'
+              concat.write_text(''.join(f"file '{p.resolve().as_posix()}'\\n" for p in files), encoding='utf-8')
+              raw = out / 'israel-palestine-voice-raw.mp3'
+              final = out / 'israel-palestine-10min-voice.mp3'
+              subprocess.run(['ffmpeg','-y','-v','error','-f','concat','-safe','0','-i',str(concat),'-c','copy',str(raw)],check=True)
+              subprocess.run(['ffmpeg','-y','-v','error','-i',str(raw),'-af','loudnorm=I=-16:TP=-1.5:LRA=11','-c:a','libmp3lame','-b:a','192k',str(final)],check=True)
+              probe = subprocess.check_output(['ffprobe','-v','error','-show_entries','format=duration','-of','default=noprint_wrappers=1:nokey=1',str(final)],text=True)
+              seconds = float(probe.strip())
+              words = len(re.findall(r"\\b[\\w’'-]+\\b", source))
+              print(f'Words: {words}')
+              print(f'Actual narration duration: {seconds/60:.2f} minutes ({seconds:.1f} seconds)')
+              if not 8*60 <= seconds <= 12*60:
+                  raise RuntimeError(f'Audio duration {seconds/60:.2f} min is outside the 8–12 minute target. Script length or TTS pacing needs revision.')
+          asyncio.run(main())
+          PY
+      - name: Upload MP3
+        uses: actions/upload-artifact@v4
+        with:
+          name: israel-palestine-10min-audio
+          path: out/israel-palestine-10min-voice.mp3
+          retention-days: 30
