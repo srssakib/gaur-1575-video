@@ -1,0 +1,42 @@
+name: Render Angkor visual proof
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - name: Configure Git SHA-256 object format
+        run: git config --global init.defaultObjectFormat sha256
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 1
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Install FFmpeg and fonts
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg fonts-liberation fonts-noto-core
+          fc-cache -f
+      - name: Install dependencies
+        run: npm install --no-audit --no-fund
+      - name: Ensure Remotion browser
+        run: npx remotion browser ensure
+      - name: Check composition
+        run: npx remotion compositions src/index.ts
+      - name: Render 60-second 1080p60 visual proof
+        run: npx remotion render src/index.ts AngkorProof out/angkor-visual-proof.mp4 --codec=h264 --audio-codec=aac --crf=17
+      - name: Verify output
+        run: |
+          test -s out/angkor-visual-proof.mp4
+          ffprobe -v error -show_entries stream=codec_name,width,height,r_frame_rate -show_entries format=duration -of json out/angkor-visual-proof.mp4
+          ffmpeg -v error -i out/angkor-visual-proof.mp4 -f null -
+      - uses: actions/upload-artifact@v4
+        with:
+          name: angkor-visual-proof
+          path: out/angkor-visual-proof.mp4
+          retention-days: 7
