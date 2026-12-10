@@ -61,6 +61,14 @@ jobs:
           test -s out/angkor-cinematic-test-20s.mp4
           ffprobe -v error -show_entries stream=codec_name,width,height,r_frame_rate -show_entries format=duration -of json out/angkor-cinematic-test-20s.mp4
           ffmpeg -v error -i out/angkor-cinematic-test-20s.mp4 -f null -
+          # Fail only on near-zero full-frame black gaps; dark photographic scenes remain valid.
+          ffmpeg -hide_banner -i out/angkor-cinematic-test-20s.mp4 -vf "blackdetect=d=0.08:pix_th=0.005" -an -f null - 2> out/blackdetect.log
+          if grep -q "black_start" out/blackdetect.log; then
+            cat out/blackdetect.log
+            echo "Unexpected black gap detected in cinematic sample"
+            exit 1
+          fi
+          echo "PASS: no near-black transition gaps detected"
       - uses: actions/upload-artifact@v4
         with:
           name: angkor-cinematic-test-20s
