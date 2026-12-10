@@ -1,5 +1,7 @@
 name: Render Israel Palestine documentary with Remotion
 on:
+  push:
+    branches: [main]
   workflow_dispatch:
     inputs:
       audio_run_id:
