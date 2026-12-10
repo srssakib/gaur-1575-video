@@ -73,7 +73,7 @@ jobs:
               concat = out / 'concat.txt'
               concat.write_text('\n'.join(f"file '{p.resolve().as_posix()}'" for p in files) + '\n', encoding='utf-8')
               raw = out / 'israel-palestine-voice-raw.mp3'
-              final = out / 'israel-palestine-10min-voice.mp3'
+              final = out / 'israel-palestine-full-story-voice.mp3'
               subprocess.run(['ffmpeg','-y','-v','error','-f','concat','-safe','0','-i',str(concat),'-c','copy',str(raw)],check=True)
               subprocess.run(['ffmpeg','-y','-v','error','-i',str(raw),'-af','loudnorm=I=-16:TP=-1.5:LRA=11','-c:a','libmp3lame','-b:a','192k',str(final)],check=True)
               probe = subprocess.check_output(['ffprobe','-v','error','-show_entries','format=duration','-of','default=noprint_wrappers=1:nokey=1',str(final)],text=True)
@@ -88,6 +88,6 @@ jobs:
       - name: Upload MP3
         uses: actions/upload-artifact@v4
         with:
-          name: israel-palestine-10min-audio
+          name: israel-palestine-full-story-audio
           path: out/israel-palestine-10min-voice.mp3
           retention-days: 30
