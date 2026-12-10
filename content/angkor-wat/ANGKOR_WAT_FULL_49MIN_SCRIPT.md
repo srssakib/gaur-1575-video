@@ -6,7 +6,7 @@ Target runtime: 49:00 including deliberate visual pauses
 Status: Full narration draft v1 — fact-check and voice review required
 
 ### Editorial and timing note
-This is an original script, not a transcription or imitation of another documentary. Read at a measured 112–118 words per minute, with the marked visual holds and chapter transitions. Final runtime must be measured from the generated voice track; do not time-stretch aggressively to force 49:00. If the first natural read differs, adjust pauses and edit points, not the facts.
+This is an original script, not a transcription or imitation of another documentary. Read at a measured 112–118 spoken words per minute, with the marked visual holds and chapter transitions. The expanded narration is designed to approach 49 minutes at this pace; actual duration must be checked after synthesis. Final runtime must be measured from the generated voice track; do not time-stretch aggressively to force 49:00. If the first natural read differs, adjust pauses and edit points, not the facts.
 
 ### 00:00–02:30 — PROLOGUE: THE TEMPLE IS NOT THE CITY
 
@@ -92,6 +92,10 @@ The temple was constructed in the first half of the twelfth century, during Sury
 
 The temple was originally dedicated to Vishnu, one of the principal deities of Hindu tradition.
 
+A royal foundation of this kind also had an economic life. Inscriptions from the Angkorian world record gifts of land, people and resources to religious institutions. Such records are not complete accounts of the economy, and they do not tell us exactly how every worker was recruited or paid. They do show that temples were connected to networks of support extending beyond the stone buildings. A foundation could possess fields, receive offerings and depend on people who maintained its activities. The monument was therefore both a sacred place and part of a wider institutional landscape.
+
+
+
 That dedication matters. Angkor Wat was not simply a royal display of wealth. It expressed a religious vision in which the king's authority, the divine world and the order of the cosmos were closely connected.
 
 Across the Khmer world, temples could serve as centres of worship, royal commemoration and political meaning. Their inscriptions recorded gifts, foundations and the names of rulers. Their architecture translated ideas about the universe into physical space.
@@ -122,7 +126,11 @@ A broad causeway crosses the moat. The entrance structure opens into a long axis
 
 This is architecture designed to control movement and attention.
 
-The outer moat forms a vast rectangle around the complex. Beyond it stands an enclosing wall. Inside, successive galleries create nested spaces, each more restricted than the last. The central sanctuary rises above the surrounding structures.
+The outer moat forms a vast rectangle around the complex.
+
+The moat is not simply a picturesque frame. It changes the approach to the building and separates the sacred enclosure from the surrounding ground. Crossing the water creates a deliberate transition. The visitor moves from the open landscape toward a controlled sequence of thresholds, gateways and courtyards. The long western approach makes distance part of the experience: the towers are visible ahead, but they do not arrive all at once. The architecture asks the visitor to move, look and gradually understand the hierarchy of spaces.
+
+ Beyond it stands an enclosing wall. Inside, successive galleries create nested spaces, each more restricted than the last. The central sanctuary rises above the surrounding structures.
 
 The arrangement is often understood through the idea of a temple-mountain.
 
@@ -148,7 +156,11 @@ Even the direction of movement has attracted scholarly attention. The western or
 
 What is beyond debate is the level of planning required.
 
-The complex covers nearly two hundred hectares when the moat is included. Its outer enclosure measures roughly one kilometre across in each direction. The sandstone galleries, towers and sculptural surfaces required quarrying, transport, skilled carving and careful construction.
+The complex covers nearly two hundred hectares when the moat is included.
+
+The material story is just as demanding. The visible surfaces combine sandstone and laterite in different structural roles. Sandstone allowed the builders to create detailed architectural forms and elaborate carvings; laterite was widely used in foundations and core construction across Angkorian architecture. The precise logistics of every block at Angkor Wat remain a subject for archaeological study. It is safer to describe the project as a coordinated effort involving quarrying, transport, shaping, lifting and finishing, rather than inventing a single construction technique or a precise workforce total. The finished temple is evidence of organization on a remarkable scale, even where the daily mechanics remain uncertain.
+
+ Its outer enclosure measures roughly one kilometre across in each direction. The sandstone galleries, towers and sculptural surfaces required quarrying, transport, skilled carving and careful construction.
 
 Yet the monument's engineering story does not end at the edge of its walls.
 
@@ -166,7 +178,11 @@ Water connected many of them.
 
 The Khmer built large reservoirs known as baray, along with canals, dykes, moats and smaller ponds. These features changed how water moved through the landscape. They could store water, redirect flows, mark boundaries and support religious or agricultural activity.
 
-The West Baray is one of the most striking examples. It is an enormous rectangular reservoir, built on a scale that remains visible in satellite imagery. The East Baray is another major feature of the Angkorian water landscape.
+The West Baray is one of the most striking examples.
+
+The reservoirs also remind us that the landscape was continually modified. A large rectangular basin could collect water, but its operation depended on the channels that fed it and the ground through which it was built. The same feature might be interpreted differently depending on the period being studied. A reservoir could have practical, ceremonial and political significance at once. Its scale made royal power visible, while its presence changed the surrounding environment. The question is not simply how much water it held, but how it connected to other parts of the region and how that relationship changed over time.
+
+ It is an enormous rectangular reservoir, built on a scale that remains visible in satellite imagery. The East Baray is another major feature of the Angkorian water landscape.
 
 But it would be misleading to describe the entire system as a simple machine that controlled every drop of water.
 
@@ -222,7 +238,11 @@ One important pattern was the presence of regular blocks, occupation mounds and 
 
 This is a crucial distinction.
 
-The word city can make us imagine tightly packed houses, narrow streets and a single central business district. Angkor did not necessarily look like that. Its urban life was distributed among temples, residential areas, fields, water features and connecting routes.
+The word city can make us imagine tightly packed houses, narrow streets and a single central business district.
+
+This dispersed pattern is sometimes described as low-density urbanism. It challenges modern assumptions about what a city must look like. At Angkor, inhabited spaces could be separated by ponds, fields, temple grounds and managed vegetation. A person moving through the region might pass from a residential cluster to a religious enclosure and then into cultivated land without encountering a continuous wall of buildings. The urban system was extensive rather than uniformly dense. That pattern also complicates population estimates: counting visible monumental structures cannot tell us how many people lived in the surrounding landscape at any one moment.
+
+ Angkor did not necessarily look like that. Its urban life was distributed among temples, residential areas, fields, water features and connecting routes.
 
 The archaeological evidence points to a form of urbanism adapted to its environment and historical period.
 
@@ -261,6 +281,10 @@ Most daily life took place in structures that have not survived in the same way.
 To understand those lives, archaeologists examine ceramics, tools, food remains, settlement patterns and the traces of occupation in the soil.
 
 The result is a picture of a complex society, not a stage populated only by rulers and divine figures.
+
+We should also remember that the surviving images represent only a narrow part of the society. Royal inscriptions tend to record rulers, religious foundations and elite donations. Monumental reliefs favour gods, kings, warriors and epic narratives. The lives of farmers, craftspeople, porters, traders and families are less directly represented. Their presence has to be reconstructed from material traces rather than from grand royal statements. This imbalance is common in the archaeology of early states: the people who made the system work are often less visible in the sources than the people who claimed authority over it.
+
+
 
 Temples required skilled specialists. They needed stone workers, sculptors, planners, transport workers and people who supplied food and materials. Religious institutions also depended on land, donations and continuing communities.
 
@@ -318,6 +342,10 @@ Angkor's water system was also not a single structure that either worked or fail
 
 The strongest explanation is therefore not a single disaster, but a sequence of changes that interacted over time.
 
+It is useful to separate three kinds of evidence. Climate records tell us about environmental conditions, not automatically about the decisions made by individual communities. Archaeological deposits reveal changing activity in particular places, not a complete census of the region. Historical accounts describe political events, but they were written from particular perspectives and may preserve later interpretations. When these sources are combined carefully, they support a story of pressure and reorganization. When they are treated as interchangeable, they can create a false certainty that the evidence does not justify.
+
+
+
 Environmental stress may have made some problems harder to solve. Political and economic changes may have altered the capacity to respond. The movement of power and population may have reduced the importance of some parts of the old capital.
 
 The result was transformation—not necessarily a sudden disappearance.
@@ -346,7 +374,11 @@ The decline of a capital is not the same as the disappearance of a civilization.
 
 The Khmer people did not vanish from Cambodia. Khmer language, culture and religious traditions continued. Political authority changed, and the geography of power changed with it.
 
-The history after Angkor's classical period is not an empty gap. It is a different chapter, shaped by new political centres, regional relationships and religious developments.
+The history after Angkor's classical period is not an empty gap.
+
+The continuity of religious practice is especially important because it changes the emotional shape of the story. The monument was not waiting in silence for modern archaeology to give it meaning. Pilgrims, monks and local communities continued to encounter it as a sacred place. Repairs, adaptations and new devotional uses formed part of its history. The present-day visitor sees layers of time at once: a twelfth-century royal foundation, later Buddhist use, conservation work and a living national symbol. Each layer is real, and none cancels the others.
+
+ It is a different chapter, shaped by new political centres, regional relationships and religious developments.
 
 The temple itself also continued to attract visitors and pilgrims. Its meaning was not frozen in the twelfth century. Each generation encountered the monument through its own religious and cultural world.
 
