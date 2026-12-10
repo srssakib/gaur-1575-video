@@ -1,0 +1,152 @@
+{
+  "project": "Peculiar Artefact — Angkor Wat",
+  "version": "0.1",
+  "status": "first-act visual proof-of-style; not render-approved",
+  "format": {
+    "width": 1920,
+    "height": 1080,
+    "fps": 60,
+    "language": "en",
+    "target_runtime_seconds": 2940
+  },
+  "visual_rules": {
+    "style": "cinematic archaeological documentary; restrained and evidence-led",
+    "palette": {
+      "deep_ink": "#101820",
+      "warm_paper": "#F2E8D5",
+      "antique_gold": "#C99B56",
+      "muted_teal": "#28727D",
+      "alert_rust": "#A94F3D"
+    },
+    "motion": "purposeful push, pan, terrain parallax, map tracing and measured graphic reveals",
+    "avoid": [
+      "generic slideshow",
+      "repeated temple beauty shots",
+      "fake archival footage",
+      "unlabelled AI reconstructions",
+      "invented statistics",
+      "random zooms"
+    ],
+    "source_labeling": "Label reconstructions and distinguish measured evidence from interpretation."
+  },
+  "sources": [
+    {
+      "id": "UNESCO-ANGKOR",
+      "url": "https://whc.unesco.org/en/list/668/",
+      "supports": "Approx. 400 km² property, temples, hydraulic structures, routes and historical context."
+    },
+    {
+      "id": "EVANS-2013-LIDAR",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/23847206/",
+      "supports": "LiDAR mapping and previously undocumented planned urban landscape integrated with major temples."
+    },
+    {
+      "id": "NASA-ANGKOR",
+      "url": "https://science.nasa.gov/earth/earth-observatory/angkor-cambodia-8170/",
+      "supports": "Satellite and radar mapping context; check image reuse rights separately."
+    },
+    {
+      "id": "PENNY-2019",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6421400/",
+      "supports": "Gradual change in land-use intensity in Angkor's urban core; avoid single-event collapse narrative."
+    }
+  ],
+  "scenes": [
+    {
+      "id": "A01",
+      "in": 0,
+      "out": 12,
+      "visual": "Rights-cleared dawn view of Angkor Wat; slow forward move; no text yet.",
+      "build": "Licensed footage or still with 2.5D depth; never synthesize fake documentary aerial.",
+      "audio": "Low forest dawn ambience; restrained sub-bass swell."
+    },
+    {
+      "id": "A02",
+      "in": 12,
+      "out": 30,
+      "visual": "Three separate details: five-tower silhouette, gallery relief, moat reflection; match cuts.",
+      "build": "Independent camera paths; do not stretch one image across narration.",
+      "audio": "Soft stone and air texture; music below narration."
+    },
+    {
+      "id": "A03",
+      "in": 30,
+      "out": 47,
+      "visual": "Temple plan pulls back; temple becomes one highlighted point in a larger terrain canvas.",
+      "build": "Vector plan animation and scale bar; no invented dimensions.",
+      "audio": "Brief music dip at reveal."
+    },
+    {
+      "id": "A04",
+      "in": 47,
+      "out": 72,
+      "visual": "Map expands from temple footprint to Greater Angkor region; labels appear sequentially.",
+      "build": "Code-drawn map with documented open basemap; cite dataset in asset ledger.",
+      "audio": "Subtle cartographic ticks."
+    },
+    {
+      "id": "A05",
+      "in": 72,
+      "out": 96,
+      "visual": "Canopy texture dissolves into terrain contours, linear embankments, ponds and route traces.",
+      "build": "Use actual published figure only if reuse terms permit; otherwise original explanatory diagram citing study.",
+      "audio": "Forest ambience transitions to quiet technical pulse."
+    },
+    {
+      "id": "A06",
+      "in": 96,
+      "out": 120,
+      "visual": "Animated LiDAR pulses, canopy returns and ground returns; split-screen surface model.",
+      "build": "Original schematic, explicitly labelled as explanatory, not raw survey data.",
+      "audio": "Light pulse accents, not science-fiction effects."
+    },
+    {
+      "id": "A07",
+      "in": 120,
+      "out": 150,
+      "visual": "Conventional canopy view beside simplified ground-surface model; terrain features emerge.",
+      "build": "Sourced imagery with rights or original schematic; no claim of intact buildings beneath forest.",
+      "audio": "Music lifts gently."
+    },
+    {
+      "id": "A08",
+      "in": 150,
+      "out": 174,
+      "visual": "2013 research finding appears, followed by a network diagram linking temples and planned settlement features.",
+      "build": "Original citation card and network illustration; show source on screen.",
+      "audio": "Restrained impact on the finding."
+    },
+    {
+      "id": "A09",
+      "in": 174,
+      "out": 204,
+      "visual": "Four questions animate around a terrain model: city, water, power, transformation.",
+      "build": "Kinetic typography anchored to map; each question becomes a chapter motif.",
+      "audio": "Soft pulse under each question."
+    },
+    {
+      "id": "A10",
+      "in": 204,
+      "out": 228,
+      "visual": "Globe to Southeast Asia to Cambodia map move.",
+      "build": "Code-based map animation; verify geographic coordinates.",
+      "audio": "Subtle transition."
+    },
+    {
+      "id": "A11",
+      "in": 228,
+      "out": 258,
+      "visual": "Cambodia map with Siem Reap, Angkor and Tonle Sap; seasonal lake shown schematically.",
+      "build": "Layered map, labels and north arrow; avoid false precision.",
+      "audio": "Water ambience enters."
+    },
+    {
+      "id": "A12",
+      "in": 258,
+      "out": 294,
+      "visual": "Monsoon cycle and water-level diagram; transition toward Angkor hydraulic network.",
+      "build": "Qualitative wet/dry phases; add numerical values only after sourcing.",
+      "audio": "Rain texture shifts toward dry-season wind."
+    }
+  ]
+}
