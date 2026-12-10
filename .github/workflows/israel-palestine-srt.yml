@@ -1,6 +1,10 @@
 name: Generate timed SRT subtitles
 on:
   workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/israel-palestine-srt.yml'
 permissions:
   contents: read
 jobs:
