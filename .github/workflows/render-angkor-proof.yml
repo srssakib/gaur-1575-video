@@ -1,11 +1,8 @@
-name: Render Angkor visual proof
+name: Render Angkor 20-second quality test
 on:
   push:
     branches: [main]
-    paths:
-      - 'src/AngkorProof.tsx'
-      - 'src/Root.tsx'
-      - '.github/workflows/render-angkor-proof.yml'
+    paths: ['src/AngkorProof.tsx','src/Root.tsx','.github/workflows/render-angkor-proof.yml']
   workflow_dispatch:
 permissions:
   contents: read
@@ -32,17 +29,17 @@ jobs:
         run: npm install --no-audit --no-fund
       - name: Ensure Remotion browser
         run: npx remotion browser ensure
-      - name: Check composition
+      - name: Verify composition is registered
         run: npx remotion compositions src/index.ts
-      - name: Render 60-second 1080p60 visual proof
-        run: npx remotion render src/index.ts AngkorProof out/angkor-visual-proof.mp4 --codec=h264 --audio-codec=aac --crf=17
-      - name: Verify output
+      - name: Render 20-second 1080p60 quality test
+        run: npx remotion render src/index.ts AngkorProof20 out/angkor-quality-test-20s.mp4 --codec=h264 --audio-codec=aac --crf=16
+      - name: Verify MP4 and decode every frame
         run: |
-          test -s out/angkor-visual-proof.mp4
-          ffprobe -v error -show_entries stream=codec_name,width,height,r_frame_rate -show_entries format=duration -of json out/angkor-visual-proof.mp4
-          ffmpeg -v error -i out/angkor-visual-proof.mp4 -f null -
+          test -s out/angkor-quality-test-20s.mp4
+          ffprobe -v error -show_entries stream=codec_name,width,height,r_frame_rate -show_entries format=duration -of json out/angkor-quality-test-20s.mp4
+          ffmpeg -v error -i out/angkor-quality-test-20s.mp4 -f null -
       - uses: actions/upload-artifact@v4
         with:
-          name: angkor-visual-proof
-          path: out/angkor-visual-proof.mp4
+          name: angkor-quality-test-20s
+          path: out/angkor-quality-test-20s.mp4
           retention-days: 7
