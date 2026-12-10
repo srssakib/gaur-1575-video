@@ -1,0 +1,77 @@
+name: Bootstrap OpenMontage free documentary production stack
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'scripts/bootstrap-openmontage.sh'
+      - '.github/workflows/openmontage-bootstrap.yml'
+permissions:
+  contents: read
+jobs:
+  bootstrap-and-audit:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    steps:
+      - name: Configure Git SHA-256 object format
+        run: git config --global init.defaultObjectFormat sha256
+      - name: Checkout Peculiar Artefact
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 1
+      - name: Install system media tools
+        run: |
+          sudo apt-get update
+          sudo DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends ffmpeg blender git make build-essential python3-dev python3-venv libgl1 libglib2.0-0
+      - name: Setup Node 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: package-lock.json
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Bootstrap pinned OpenMontage source and skills
+        run: bash scripts/bootstrap-openmontage.sh
+      - name: Install OpenMontage zero-key toolchain
+        working-directory: vendor/OpenMontage
+        run: make setup
+      - name: Discover actual provider and tool availability
+        working-directory: vendor/OpenMontage
+        run: |
+          mkdir -p ../../out/openmontage-audit
+          .venv/bin/python - <<'PY' | tee ../../out/openmontage-audit/provider-menu.json
+          import json
+          from tools.tool_registry import registry
+          registry.discover()
+          print(json.dumps(registry.provider_menu(), indent=2, default=str))
+          PY
+          .venv/bin/python - <<'PY' | tee ../../out/openmontage-audit/free-tool-report.txt
+          import importlib.util, shutil, subprocess
+          from tools.tool_registry import registry
+          registry.discover()
+          names=set(registry.list_all())
+          print("OPENMONTAGE TOOL DISCOVERY")
+          for name in sorted(names):
+              if any(k in name for k in ("clip","video_compose","music","piper","tts","archive","wikimedia","nasa","remotion")):
+                  print("AVAILABLE TOOL:", name)
+          print("\\nSYSTEM BINARIES")
+          for name in ("ffmpeg","ffprobe","blender","node","npm","npx"):
+              print(name, shutil.which(name) or "MISSING")
+          print("\\nNO PAID API KEYS ARE SET BY THIS WORKFLOW")
+          PY
+      - name: Check HyperFrames runtime
+        working-directory: vendor/OpenMontage
+        continue-on-error: true
+        run: make hyperframes-doctor | tee ../../out/openmontage-audit/hyperframes-doctor.txt
+      - name: Upload OpenMontage audit
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: openmontage-free-stack-audit
+          path: out/openmontage-audit/
+          if-no-files-found: warn
+          retention-days: 7
