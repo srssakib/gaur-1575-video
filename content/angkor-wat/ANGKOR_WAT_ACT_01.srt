@@ -1,0 +1,335 @@
+﻿1
+00:00:00,000 --> 00:00:07,000
+At first glance, Angkor seems to belong to a different world.
+
+2
+00:00:07,000 --> 00:00:12,091
+A stone mountain rises above the Cambodian forest.
+
+3
+00:00:12,091 --> 00:00:15,909
+Five towers climb toward the sky.
+
+4
+00:00:15,909 --> 00:00:20,364
+Long galleries frame stories carved into sandstone.
+
+5
+00:00:20,364 --> 00:00:26,727
+A vast moat reflects the monument like a second horizon.
+
+6
+00:00:26,727 --> 00:00:33,727
+It is tempting to believe that this temple is the whole
+
+7
+00:00:33,727 --> 00:00:34,364
+story.
+
+8
+00:00:34,364 --> 00:00:41,364
+But Angkor Wat is only one part of a much larger
+
+9
+00:00:41,364 --> 00:00:42,000
+landscape.
+
+10
+00:00:42,000 --> 00:00:49,000
+Beneath the trees are traces of roads, ponds, embankments, canals, residential
+
+11
+00:00:49,000 --> 00:00:52,818
+spaces, and carefully arranged ground plans.
+
+12
+00:00:52,818 --> 00:00:57,273
+Some are almost invisible from the air.
+
+13
+00:00:57,273 --> 00:01:02,364
+Others are difficult to recognize at ground level.
+
+14
+00:01:02,364 --> 00:01:09,364
+Together, they reveal something unexpected: the great temples of Angkor were
+
+15
+00:01:09,364 --> 00:01:13,182
+connected to an extensive urban world.
+
+16
+00:01:13,182 --> 00:01:20,182
+For generations, vegetation obscured much of that world from ordinary view.
+
+17
+00:01:20,182 --> 00:01:27,182
+Then archaeologists began to look beneath the canopy in a different
+
+18
+00:01:27,182 --> 00:01:27,818
+way.
+
+19
+00:01:27,818 --> 00:01:34,818
+Airborne laser scanning, known as LiDAR, sent pulses of light toward
+
+20
+00:01:34,818 --> 00:01:38,636
+the ground and measured their return.
+
+21
+00:01:38,636 --> 00:01:45,636
+By separating the forest canopy from the terrain below, researchers could
+
+22
+00:01:45,636 --> 00:01:49,455
+build detailed models of the surface.
+
+23
+00:01:49,455 --> 00:01:55,818
+The result was not a hidden city suddenly appearing intact.
+
+24
+00:01:55,818 --> 00:02:01,545
+It was a new way to read the landscape.
+
+25
+00:02:01,545 --> 00:02:08,545
+In 2013, researchers reported evidence for a previously undocumented, formally planned
+
+26
+00:02:08,545 --> 00:02:14,273
+urban landscape integrated with major temples, including Angkor Wat.
+
+27
+00:02:14,273 --> 00:02:19,364
+The discovery changed the scale of the story.
+
+28
+00:02:19,364 --> 00:02:26,364
+This was not simply a collection of extraordinary monuments surrounded by
+
+29
+00:02:26,364 --> 00:02:27,000
+wilderness.
+
+30
+00:02:27,000 --> 00:02:32,091
+It was a vast, engineered and inhabited landscape.
+
+31
+00:02:32,091 --> 00:02:39,091
+So how did the Khmer create a city on this scale?
+
+32
+00:02:39,091 --> 00:02:46,091
+How did its temples, water systems, settlements and political power fit
+
+33
+00:02:46,091 --> 00:02:46,727
+together?
+
+34
+00:02:46,727 --> 00:02:53,727
+And when the centre of that world changed, what actually happened
+
+35
+00:02:53,727 --> 00:02:57,545
+to the people who lived there?
+
+36
+00:02:57,545 --> 00:03:04,545
+The answer is more complicated—and more interesting—than the story of a
+
+37
+00:03:04,545 --> 00:03:08,364
+lost city swallowed by the jungle.
+
+38
+00:03:08,364 --> 00:03:14,091
+To understand Angkor, we first need to locate it.
+
+39
+00:03:14,091 --> 00:03:21,091
+The archaeological landscape lies in north-western Cambodia, near the modern city
+
+40
+00:03:21,091 --> 00:03:23,000
+of Siem Reap.
+
+41
+00:03:23,000 --> 00:03:30,000
+It sits north of Tonle Sap, a lake whose size changes
+
+42
+00:03:30,000 --> 00:03:37,000
+dramatically with the seasons, and within a wider network of rivers,
+
+43
+00:03:37,000 --> 00:03:39,545
+floodplains and low-lying terrain.
+
+44
+00:03:39,545 --> 00:03:41,455
+This geography mattered.
+
+45
+00:03:41,455 --> 00:03:48,455
+Across much of mainland Southeast Asia, the year is shaped by
+
+46
+00:03:48,455 --> 00:03:49,727
+the monsoon.
+
+47
+00:03:49,727 --> 00:03:52,909
+Rainfall is not evenly distributed.
+
+48
+00:03:52,909 --> 00:03:59,909
+Water can arrive in powerful seasonal pulses, while other months bring
+
+49
+00:03:59,909 --> 00:04:01,818
+very different conditions.
+
+50
+00:04:01,818 --> 00:04:07,545
+Communities had to live with both abundance and uncertainty.
+
+51
+00:04:07,545 --> 00:04:13,273
+At Angkor, water was not merely a background feature.
+
+52
+00:04:13,273 --> 00:04:20,273
+It was part of the landscape people built, modified and managed.
+
+53
+00:04:20,273 --> 00:04:27,273
+The name Angkor is often used as if it refers to
+
+54
+00:04:27,273 --> 00:04:31,091
+one temple or one enclosed city.
+
+55
+00:04:31,091 --> 00:04:36,818
+In reality, the archaeological site covers an enormous area.
+
+56
+00:04:36,818 --> 00:04:43,818
+UNESCO describes the Angkor World Heritage property as extending across approximately
+
+57
+00:04:43,818 --> 00:04:50,818
+four hundred square kilometres, with temples, reservoirs, canals, dykes, basins and
+
+58
+00:04:50,818 --> 00:04:52,091
+communication routes.
+
+59
+00:04:52,091 --> 00:04:59,091
+Within this landscape, successive Khmer capitals developed between the ninth and
+
+60
+00:04:59,091 --> 00:05:00,364
+fifteenth centuries.
+
+61
+00:05:00,364 --> 00:05:07,364
+The Khmer Empire was not a small kingdom clustered around a
+
+62
+00:05:07,364 --> 00:05:08,636
+single monument.
+
+63
+00:05:08,636 --> 00:05:15,636
+At different moments, its political and cultural influence extended across much
+
+64
+00:05:15,636 --> 00:05:18,182
+of mainland Southeast Asia.
+
+65
+00:05:18,182 --> 00:05:25,182
+Its rulers built temples that proclaimed religious devotion, royal authority and
+
+66
+00:05:25,182 --> 00:05:29,000
+an ordered vision of the universe.
+
+67
+00:05:29,000 --> 00:05:36,000
+But stone monuments were only the most visible expression of that
+
+68
+00:05:36,000 --> 00:05:36,636
+power.
+
+69
+00:05:36,636 --> 00:05:43,636
+A capital also needed food, labour, transport, water, religious institutions and
+
+70
+00:05:43,636 --> 00:05:47,455
+communities spread across the surrounding countryside.
+
+71
+00:05:47,455 --> 00:05:54,455
+The landscape around Angkor was part of the system that sustained
+
+72
+00:05:54,455 --> 00:05:58,273
+the court and its monumental projects.
+
+73
+00:05:58,273 --> 00:06:05,273
+The relationship between the centre and its wider territory is essential.
+
+74
+00:06:05,273 --> 00:06:12,273
+A temple can survive for centuries after the political system that
+
+75
+00:06:12,273 --> 00:06:14,818
+built it has changed.
+
+76
+00:06:14,818 --> 00:06:21,818
+A reservoir can remain visible long after its original purpose has
+
+77
+00:06:21,818 --> 00:06:23,091
+been altered.
+
+78
+00:06:23,091 --> 00:06:27,545
+A road can become a field boundary.
+
+79
+00:06:27,545 --> 00:06:33,273
+The archaeological landscape records these different lives at once.
+
+80
+00:06:33,273 --> 00:06:40,273
+That is why Angkor cannot be understood by looking at the
+
+81
+00:06:40,273 --> 00:06:42,182
+famous towers alone.
+
+82
+00:06:42,182 --> 00:06:49,182
+In the next chapter, we move from the wider Khmer world
+
+83
+00:06:49,182 --> 00:06:56,182
+to one ruler and one extraordinary building project: the construction of
+
+84
+00:06:56,182 --> 00:07:00,000
+Angkor Wat under Suryavarman the Second.
