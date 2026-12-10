@@ -155,7 +155,8 @@ world.node_tree.nodes["Background"].inputs[1].default_value = 0.45
 
 # Render configuration: deliberately modest for the first local hardware test
 scene = bpy.context.scene
-scene.render.engine = 'BLENDER_EEVEE_NEXT'
+available_engines = {item.identifier for item in scene.render.bl_rna.properties['engine'].enum_items}
+scene.render.engine = 'BLENDER_EEVEE_NEXT' if 'BLENDER_EEVEE_NEXT' in available_engines else 'BLENDER_EEVEE'
 scene.eevee.taa_render_samples = 48
 scene.render.resolution_x = 1280
 scene.render.resolution_y = 720
