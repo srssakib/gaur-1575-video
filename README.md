@@ -1,20 +1,20 @@
 # Peculiar Artefact — English Documentary Production System
 
-A focused, zero-budget, agent-led workspace for English-language history and mystery documentaries. Inspired by [OpenMontage](https://github.com/OpenMontageInc/OpenMontage), it uses pipeline manifests, stage skills, Remotion, FFmpeg, and GitHub Actions.
+A focused, zero-budget, agent-led workspace for English-language history and mystery documentaries, targeting cinematic 30–60 minute films. Inspired by [OpenMontage](https://github.com/OpenMontageInc/OpenMontage), it uses pipeline manifests, stage skills, Remotion, FFmpeg, and GitHub Actions.
 
 ## Defaults
 | Setting | Default |
 |---|---|
 | Language | English only |
 | Audience | Global English-speaking viewers |
-| Long-form | 5–8 min, 1920×1080, 60 fps |
+| Long-form | 30–60 min target; first Angkor Wat documentary ~49 min, 1920×1080, 60 fps |
 | Shorts | 35–60 sec, 1080×1920, 30 fps |
 | Visuals | Cinematic documentary and bespoke 2D animation |
 | Narration | Natural, expressive English |
 | Budget | $0 by default; paid services require approval |
 | Publishing | Manual upload only |
 
-Start with `AGENT_GUIDE.md`, `PROJECT_CONTEXT.md`, `pipeline_defs/english-documentary.yaml`, `skills/INDEX.md`, and `styles/peculiar-artefact.yaml`.
+Start with `AGENT_GUIDE.md`, `PROJECT_CONTEXT.md`, `pipeline_defs/english-documentary.yaml`, `skills/INDEX.md`, and `styles/peculiar-artefact.yaml`. See `research/REFERENCE_BENCHMARK_TOP10.md` for the ten million-view documentary benchmarks and the first Angkor Wat production decision.
 
 Active files: `src/FullVideo.tsx`, `content/full-video-narration.txt`, `content/full-video-research.md`, `scripts/voice-full.sh`, `.github/workflows/render-full-documentary.yml`, and `scripts/qa-video.sh`.
 
