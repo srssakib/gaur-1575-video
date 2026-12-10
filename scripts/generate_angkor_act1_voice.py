@@ -48,3 +48,5 @@ def main():
 
 if __name__ == "__main__":
     main()
+
+# Workflow trigger: regenerate voiceover when this generator is updated.
