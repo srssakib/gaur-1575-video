@@ -1,5 +1,11 @@
 name: Render Angkor visual proof
 on:
+  push:
+    branches: [main]
+    paths:
+      - 'src/AngkorProof.tsx'
+      - 'src/Root.tsx'
+      - '.github/workflows/render-angkor-proof.yml'
   workflow_dispatch:
 permissions:
   contents: read
