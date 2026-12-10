@@ -1,0 +1,41 @@
+name: Generate Angkor Act I voiceover
+on:
+  push:
+    paths:
+      - "content/angkor-wat/ACT_01_NARRATION.md"
+      - "scripts/generate_angkor_act1_voice.py"
+      - ".github/workflows/generate-angkor-act1-voice.yml"
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  voiceover:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install Piper TTS
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install piper-tts
+      - name: Download English voice model
+        run: |
+          mkdir -p tools/voices
+          curl -fL --retry 3 "https://huggingface.co/rhasspy/piper-voices/resolve/main/en/en_US/lessac/medium/en_US-lessac-medium.onnx" -o tools/voices/en_US-lessac-medium.onnx
+          curl -fL --retry 3 "https://huggingface.co/rhasspy/piper-voices/resolve/main/en/en_US/lessac/medium/en_US-lessac-medium.onnx.json" -o tools/voices/en_US-lessac-medium.onnx.json
+      - name: Generate Act I narration audio
+        run: python scripts/generate_angkor_act1_voice.py
+      - name: Upload WAV audio
+        uses: actions/upload-artifact@v4
+        with:
+          name: angkor-wat-act-01-voiceover
+          path: |
+            videos/angkor-wat/ANGKOR_WAT_ACT_01_VOICE.wav
+            videos/angkor-wat/ANGKOR_WAT_ACT_01_VOICE_SCRIPT.txt
+          if-no-files-found: error
+          retention-days: 14
