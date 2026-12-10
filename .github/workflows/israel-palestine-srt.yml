@@ -72,7 +72,7 @@ jobs:
                   target = out / f'part-{i:02d}.mp3'
                   tts = edge_tts.Communicate(
                       chunk, voice='en-US-ChristopherNeural',
-                      rate='-18%', pitch='-1Hz'
+                      rate='-18%', pitch='-1Hz', boundary='WordBoundary'
                   )
                   boundaries = []
                   with target.open('wb') as audio:
