@@ -1,0 +1,68 @@
+name: Render Angkor cinematic quality test
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'src/AngkorCinematic.tsx'
+      - 'src/Root.tsx'
+      - '.github/workflows/render-angkor-cinematic.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - name: Configure Git SHA-256 object format
+        run: git config --global init.defaultObjectFormat sha256
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 1
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Install FFmpeg and fonts
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg fonts-liberation fonts-noto-core
+          fc-cache -f
+      - name: Download licensed Angkor stills
+        run: |
+          mkdir -p public/angkor
+          curl -fL --retry 3 'https://commons.wikimedia.org/wiki/Special:FilePath/Angkor%20Wat%20aerial%20view.jpg' -o public/angkor/aerial.jpg
+          curl -fL --retry 3 'https://commons.wikimedia.org/wiki/Special:FilePath/Angkor%20Wat%20at%20sunrise.jpg' -o public/angkor/sunrise.jpg
+          curl -fL --retry 3 'https://commons.wikimedia.org/wiki/Special:FilePath/Angkor%20Wat%20-%20Bas%20Relief01.JPG' -o public/angkor/bas-relief.jpg
+          curl -fL --retry 3 'https://commons.wikimedia.org/wiki/Special:FilePath/Angkor%20Wat%20in%20Cambodia.jpg' -o public/angkor/cc0-sunrise.jpg
+          file public/angkor/*.jpg
+          for f in public/angkor/*.jpg; do identify "$f" >/dev/null 2>&1 || ffmpeg -v error -i "$f" -frames:v 1 -f null -; done
+      - name: Generate natural English narration and atmospheric bed
+        run: |
+          python -m pip install --upgrade pip
+          pip install piper-tts
+          mkdir -p public/angkor
+          curl -fL --retry 3 'https://huggingface.co/rhasspy/piper-voices/resolve/main/en/en_US/lessac/medium/en_US-lessac-medium.onnx' -o /tmp/voice.onnx
+          curl -fL --retry 3 'https://huggingface.co/rhasspy/piper-voices/resolve/main/en/en_US/lessac/medium/en_US-lessac-medium.onnx.json' -o /tmp/voice.onnx.json
+          printf '%s\n' 'From above, Angkor Wat appears to be a temple. But it was only one part of a vast engineered landscape: an imperial capital shaped by water, power, and belief.' | piper --model /tmp/voice.onnx --config /tmp/voice.onnx.json --output_file public/angkor/narration.wav
+          ffmpeg -y -f lavfi -i "anoisesrc=color=pink:sample_rate=48000:duration=20" -f lavfi -i "sine=frequency=55:sample_rate=48000:duration=20" -filter_complex "[0:a]lowpass=f=450,volume=0.025[n];[1:a]volume=0.035,lowpass=f=110[d];[n][d]amix=inputs=2:duration=longest,afade=t=in:st=0:d=2,afade=t=out:st=17:d=3" -c:a pcm_s16le public/angkor/atmosphere.wav
+          test -s public/angkor/narration.wav
+          test -s public/angkor/atmosphere.wav
+      - name: Install dependencies
+        run: npm install --no-audit --no-fund
+      - name: Ensure Remotion browser
+        run: npx remotion browser ensure
+      - name: Verify composition is registered
+        run: npx remotion compositions src/index.ts
+      - name: Render cinematic 20-second 1080p60 test
+        run: npx remotion render src/index.ts AngkorCinematic20 out/angkor-cinematic-test-20s.mp4 --codec=h264 --audio-codec=aac --crf=16
+      - name: Verify MP4 and decode every frame
+        run: |
+          test -s out/angkor-cinematic-test-20s.mp4
+          ffprobe -v error -show_entries stream=codec_name,width,height,r_frame_rate -show_entries format=duration -of json out/angkor-cinematic-test-20s.mp4
+          ffmpeg -v error -i out/angkor-cinematic-test-20s.mp4 -f null -
+      - uses: actions/upload-artifact@v4
+        with:
+          name: angkor-cinematic-test-20s
+          path: out/angkor-cinematic-test-20s.mp4
+          retention-days: 7
