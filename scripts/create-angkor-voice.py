@@ -50,7 +50,7 @@ async def synthesize(chapters):
     files = []
     for i, (title, text) in enumerate(chapters, 1):
         target = parts / f"chapter-{i:02d}.mp3"
-        communicate = edge_tts.Communicate(text, VOICE, rate="-18%", pitch="-1Hz")
+        communicate = edge_tts.Communicate(text, VOICE, rate="-25%", pitch="-1Hz")
         await communicate.save(str(target))
         if not target.exists() or target.stat().st_size < 10000:
             raise RuntimeError(f"TTS returned an empty or invalid file for chapter {i}")
