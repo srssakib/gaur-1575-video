@@ -63,7 +63,7 @@ try {
         "references/shots", "references/sequences", "demos/camera", "demos/data",
         "demos/effects", "demos/interaction", "demos/opening", "demos/outro",
         "demos/rhythm", "demos/transition", "demos/typography", "demos/ui-entrance",
-        "assets/lib", "SKILL.md"
+        "assets/lib"
     )
 
     Write-Host "[3/5] Fetching HyperFrames agent skills..."
