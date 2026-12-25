@@ -26,11 +26,11 @@ powershell -ExecutionPolicy Bypass -File .\scripts\install-video-stack.ps1
 
 The installer:
 - checks Git, Node.js 22.19+, Python 3.10+ and FFmpeg;
-- shallow-clones only the required folders from YTB Edit Kit, Video Shotcraft and HyperFrames into the ignored `.local-integrations/` directory;
+- shallow-clones the required skill/tool folders from all five upstream projects into the ignored `.local-integrations/` directory, including the official GSAP skill pack and Earshot skill;
 - installs the HyperFrames CLI and GSAP in the existing Node project;
 - creates an isolated `.venv-video-tools` Python environment;
 - installs YTB Edit Kit's transcription/caption dependencies and Earshot's base CPU-only sound generator;
-- copies the upstream agent skills into `.agents/skills` and, when present, `.claude/skills`.
+- copies the complete upstream skill folders for YTB Edit Kit, Video Shotcraft, HyperFrames, GSAP and Earshot into `.agents/skills` and `.claude/skills`.
 
 No listening-model extras are installed for Earshot. Those extras pull large model dependencies and are not needed to generate procedural SFX. The installer does not download a Whisper model until transcription is actually run.
 
@@ -70,6 +70,6 @@ The current PC has 4 GB RAM and integrated graphics. The installer deliberately 
 - Video Shotcraft: Apache-2.0
 - HyperFrames: Apache-2.0
 - Earshot: MIT
-- GSAP: GreenSock's standard no-charge license; review its current terms before distributing GSAP-based products or bundling it into another product.
+- GSAP skills: MIT; GSAP animation library: GreenSock's standard no-charge license. Review its current terms before distributing GSAP-based products or bundling it into another product.
 
 Upstream repositories remain separate projects. Their code is not copied wholesale into this repository; the installer fetches selected source folders and retains upstream licences.
