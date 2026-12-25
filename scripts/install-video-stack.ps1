@@ -56,7 +56,7 @@ New-Item -ItemType Directory -Force -Path $Vendor | Out-Null
 Push-Location $Root
 try {
     Write-Host "[1/5] Fetching YTB Edit Kit (skills and editing tools)..."
-    $Ytb = Clone-Sparse "https://github.com/Mohcen56/ytb-edit-kit.git" "ytb-edit-kit" @(".agents/skills", "tools")
+    $Ytb = Clone-Sparse "https://github.com/Mohcen56/ytb-edit-kit.git" "ytb-edit-kit" @(".agents/skills", ".claude/skills", "tools")
 
     Write-Host "[2/5] Fetching Video Shotcraft (shot recipes and reference implementations)..."
     $Shotcraft = Clone-Sparse "https://github.com/Vincentwei1021/video-shotcraft.git" "video-shotcraft" @(
@@ -66,15 +66,21 @@ try {
         "assets/lib"
     )
 
-    Write-Host "[3/5] Fetching HyperFrames agent skills..."
+    Write-Host "[3/7] Fetching HyperFrames agent skills..."
     $HyperFrames = Clone-Sparse "https://github.com/heygen-com/hyperframes.git" "hyperframes" @(".agents/skills", ".claude/skills")
 
-    Write-Host "[4/5] Installing Node dependencies (GSAP + HyperFrames CLI)..."
+    Write-Host "[4/7] Fetching official GSAP agent skills..."
+    $GsapSkills = Clone-Sparse "https://github.com/greensock/gsap-skills.git" "gsap-skills" @("skills")
+
+    Write-Host "[5/7] Fetching Earshot agent skill..."
+    $Earshot = Clone-Sparse "https://github.com/Leonxlnx/earshot.git" "earshot" @("skills/earshot")
+
+    Write-Host "[6/7] Installing Node dependencies (GSAP + HyperFrames CLI)..."
     npm install
     if ($LASTEXITCODE -ne 0) { throw "npm install failed." }
 
     if (-not $SkipPythonAudio) {
-        Write-Host "[5/5] Creating isolated Python environment and installing CPU audio tools..."
+        Write-Host "[7/7] Creating isolated Python environment and installing CPU audio tools..."
         $Venv = Join-Path $Root ".venv-video-tools"
         if (-not (Test-Path (Join-Path $Venv "Scripts/python.exe"))) {
             python -m venv $Venv
@@ -97,6 +103,10 @@ try {
     Copy-SkillFolder (Join-Path $HyperFrames ".agents/skills") $AgentSkills
     Copy-SkillFolder (Join-Path $Ytb ".claude/skills") $ClaudeSkills
     Copy-SkillFolder (Join-Path $HyperFrames ".claude/skills") $ClaudeSkills
+    Copy-SkillFolder (Join-Path $GsapSkills "skills") $AgentSkills
+    Copy-SkillFolder (Join-Path $GsapSkills "skills") $ClaudeSkills
+    Copy-SkillFolder (Join-Path $Earshot "skills") $AgentSkills
+    Copy-SkillFolder (Join-Path $Earshot "skills") $ClaudeSkills
 
     $ShotSkill = Join-Path $AgentSkills "video-shotcraft"
     New-Item -ItemType Directory -Force -Path $ShotSkill | Out-Null
