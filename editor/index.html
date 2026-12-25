@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Documentary Studio</title><link rel="stylesheet" href="editor.css">
+</head>
+<body>
+<header class="topbar"><div class="brand"><span class="brand-mark">D</span><div><b>DOCUMENTARY STUDIO</b><small>NON-LINEAR EDITOR</small></div></div><div class="project-name"><input id="projectTitle" value="Untitled Documentary" aria-label="Project title"></div><div class="top-actions"><button id="saveBtn">Save Project</button><button id="exportBtn" class="primary">Export Project</button></div></header>
+<main class="workspace">
+<aside class="sidebar"><div class="section-head"><span>PROJECT</span><button id="newSceneBtn">＋ Scene</button></div><div class="nav-item active">▦ <span>Editor</span></div><div class="nav-item">▤ <span>Media & Assets</span></div><div class="nav-item">♫ <span>Audio Library</span></div><div class="nav-item">▧ <span>Captions</span></div><div class="sidebar-bottom"><div class="status-dot"></div><span>Local project · autosave ready</span></div></aside>
+<section class="center">
+<div class="panel preview-panel"><div class="panel-title"><span>PROGRAM MONITOR</span><span id="previewTime">00:00:00:00</span></div><div class="monitor" id="monitor"><div class="monitor-grid"></div><div class="monitor-copy"><div class="eyebrow" id="previewChapter">DOCUMENTARY PREVIEW</div><h1 id="previewHeadline">Your story starts here.</h1><p id="previewSubline">Import footage and build your first scene.</p></div><div class="monitor-footer">DOCUMENTARY STUDIO <span>PREVIEW</span></div></div><div class="transport"><button id="backBtn">|◀</button><button id="playBtn" class="play">▶</button><button id="nextBtn">▶|</button><span id="playState">Stopped</span><span class="spacer"></span><label>Preview scale <select id="previewScale"><option>Fit</option><option>50%</option><option>100%</option></select></label></div></div>
+<div class="panel media-panel"><div class="panel-title"><span>MEDIA BIN</span><span id="mediaCount">0 ASSETS</span></div><div class="dropzone" id="dropzone"><div class="upload-icon">＋</div><b>Drop video, audio or image files here</b><span>or <label for="mediaInput" class="browse">browse files</label></span><input id="mediaInput" type="file" multiple accept="video/*,audio/*,image/*"></div><div class="media-list" id="mediaList"></div></div>
+</section>
+<aside class="inspector panel"><div class="panel-title"><span>INSPECTOR</span><span id="selectionType">NO SELECTION</span></div><div id="inspectorBody" class="inspector-body"><div class="empty-state">Select a scene or clip to edit its properties.</div></div></aside>
+</main>
+<section class="timeline-panel panel"><div class="timeline-toolbar"><div class="panel-title"><span>EDIT TIMELINE</span><span id="durationLabel">00:00</span></div><div class="timeline-tools"><button id="splitBtn">Split at playhead</button><button id="deleteBtn">Delete selected</button><button id="zoomOut">−</button><span id="zoomLabel">1×</span><button id="zoomIn">＋</button></div></div><div class="timeline-scroll"><div class="ruler" id="ruler"></div><div class="tracks" id="tracks"></div></div><div class="timeline-hint">Select a clip to edit · Drag clips to reorder · Add assets from the Media Bin</div></section>
+<footer class="statusbar"><span>● READY</span><span>1920 × 1080</span><span>60 FPS</span><span>LOCAL EDITING SESSION</span></footer>
+<script src="editor.js"></script>
+</body></html>
