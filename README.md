@@ -22,7 +22,7 @@ A green render is not proof of a good documentary. Review sampled frames, visual
 
 ## Integrated cinematic production tools
 
-The five-tool production stack (YTB Edit Kit, Video Shotcraft, HyperFrames, GSAP and Earshot) is documented in [INTEGRATED_VIDEO_STACK.md](INTEGRATED_VIDEO_STACK.md). On Windows, install the local tools and agent skills with:
+The five-tool production stack (YTB Edit Kit, Video Shotcraft, HyperFrames, GSAP and Earshot) is documented in [INTEGRATED_VIDEO_STACK.md](INTEGRATED_VIDEO_STACK.md) and the executable [VIDEO_GENERATION_PIPELINE.md](VIDEO_GENERATION_PIPELINE.md). For the Angkor voiceover, run `npm run voice:angkor`; for the YTB word-timing/SRT/render workflow, use `scripts/run-ytb-edit.ps1`. On Windows, install the local tools and agent skills with:
 
 ```powershell
 npm run setup:video-stack
