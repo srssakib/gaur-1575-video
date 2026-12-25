@@ -1,0 +1,26 @@
+{
+  "name": "gaur-documentary-generator",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "generate": "tsx src/cli.ts",
+    "validate": "tsx src/cli.ts validate",
+    "render": "tsx src/cli.ts render",
+    "dev": "tsx src/cli.ts render --preview"
+  },
+  "dependencies": {
+    "@remotion/cli": "4.0.288",
+    "gsap": "3.15.1",
+    "remotion": "4.0.288",
+    "react": "19.1.0",
+    "react-dom": "19.1.0",
+    "zod": "^3.24.2"
+  },
+  "devDependencies": {
+    "@types/node": "^22.13.10",
+    "@types/react": "^19.0.10",
+    "tsx": "^4.19.3",
+    "typescript": "^5.8.2"
+  }
+}
