@@ -19,3 +19,13 @@ Start with `AGENT_GUIDE.md`, `PROJECT_CONTEXT.md`, `pipeline_defs/english-docume
 Active files: `src/FullVideo.tsx`, `content/full-video-narration.txt`, `content/full-video-research.md`, `scripts/voice-full.sh`, `.github/workflows/render-full-documentary.yml`, and `scripts/qa-video.sh`.
 
 A green render is not proof of a good documentary. Review sampled frames, visual variety, voice naturalness, captions, audio balance, facts, and ending before delivery.
+
+## Integrated cinematic production tools
+
+The five-tool production stack (YTB Edit Kit, Video Shotcraft, HyperFrames, GSAP and Earshot) is documented in [INTEGRATED_VIDEO_STACK.md](INTEGRATED_VIDEO_STACK.md). On Windows, install the local tools and agent skills with:
+
+```powershell
+npm run setup:video-stack
+```
+
+Remotion remains the primary renderer for the existing 49-minute Angkor Wat documentary; HyperFrames is available for separate HTML-based sequences.

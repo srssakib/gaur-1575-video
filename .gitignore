@@ -25,17 +25,11 @@ coverage
 # nyc test coverage
 .nyc_output
 
-# Grunt intermediate storage (https://gruntjs.com/creating-plugins#storing-task-files)
+# Grunt intermediate storage (https://gruntjs.com/creating-plugins#storing-plugins)
 .grunt
 
 # Bower dependency directory (https://bower.io/)
 bower_components
-
-# node-waf configuration
-.lock-wscript
-
-# Compiled binary addons (https://nodejs.org/api/addons.html)
-build/Release
 
 # Dependency directories
 node_modules/
@@ -78,7 +72,7 @@ web_modules/
 .next
 out
 
-# Nuxt.js build / generate output
+# Nuxt.js build / generate
 .nuxt
 dist
 .output
@@ -88,33 +82,22 @@ dist
 
 # Gatsby files
 .cache/
-# Comment in the public line in if your project uses Gatsby and not Next.js
-# https://nextjs.org/blog/next-9-1#public-directory-support
-# public
 
-# vuepress build output
-.vuepress/dist
-
-# vuepress v2.x temp directory
+# vuepress v2.x temp
 .temp
 
-# Sveltekit cache directory
+# Sveltekit cache
 .svelte-kit/
 
-# vitepress build output
+# Vitepress output/cache
 **/.vitepress/dist
-
-# vitepress cache directory
 **/.vitepress/cache
 
-# Docusaurus cache and generated files
+# Docusaurus generated files
 .docusaurus
 
 # Serverless directories
 .serverless/
-
-# FuseBox cache
-.fusebox/
 
 # DynamoDB Local files
 .dynamodb/
@@ -125,7 +108,7 @@ dist
 # TernJS port file
 .tern-port
 
-# Stores Visual Studio Code versions used for testing Visual Studio Code extensions
+# Visual Studio Code test versions
 .vscode-test
 
 # pnpm
@@ -151,7 +134,11 @@ vite.config.ts.timestamp-*
 # Turbo Repo (https://turborepo.dev/)
 .turbo
 
-# Nx (https://nx.dev/)
+# Nx
 .nx/cache
 .nx/workspace-data
 .nx/migrate-runs
+
+# Local integration checkouts and isolated Python tools
+.local-integrations/
+.venv-video-tools/

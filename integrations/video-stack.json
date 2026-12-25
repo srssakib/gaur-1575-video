@@ -1,0 +1,48 @@
+{
+  "name": "Peculiar Artefact integrated video stack",
+  "primary_renderer": "remotion",
+  "long_form": {
+    "width": 1920,
+    "height": 1080,
+    "fps": 60,
+    "target_duration_minutes": 49
+  },
+  "integrations": [
+    {
+      "name": "YTB Edit Kit",
+      "repository": "https://github.com/Mohcen56/ytb-edit-kit",
+      "license": "MIT",
+      "role": ["voiceover-first editing", "word timing", "storyboards", "captions", "final checks"],
+      "local_path": ".local-integrations/ytb-edit-kit"
+    },
+    {
+      "name": "Video Shotcraft",
+      "repository": "https://github.com/Vincentwei1021/video-shotcraft",
+      "license": "Apache-2.0",
+      "role": ["shot recipes", "camera movement", "data visuals", "transitions", "rhythm"],
+      "local_path": ".local-integrations/video-shotcraft"
+    },
+    {
+      "name": "HyperFrames",
+      "repository": "https://github.com/heygen-com/hyperframes",
+      "license": "Apache-2.0",
+      "role": ["HTML motion compositions", "alternate deterministic renderer"],
+      "local_path": ".local-integrations/hyperframes"
+    },
+    {
+      "name": "GSAP",
+      "repository": "https://github.com/greensock/GSAP",
+      "license": "GreenSock standard no-charge license",
+      "role": ["frame-seekable motion inside Remotion and HyperFrames"],
+      "npm_package": "gsap"
+    },
+    {
+      "name": "Earshot",
+      "repository": "https://github.com/Leonxlnx/earshot",
+      "license": "MIT",
+      "role": ["CPU procedural SFX", "foley", "ambience", "sound design"],
+      "python_package": "earshot",
+      "install_extras": []
+    }
+  ]
+}
