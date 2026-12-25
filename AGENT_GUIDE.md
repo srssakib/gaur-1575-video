@@ -27,3 +27,16 @@ Then read `vendor/OpenMontage/AGENT_GUIDE.md`, `PROJECT_CONTEXT.md`, the relevan
 - $0 by default. Paid services/API usage require explicit approval.
 - Owner uploads manually; never auto-publish.
 - GitHub Actions is a renderer/CI runner, not an always-on autonomous research agent.
+
+
+## Required video-generation toolchain
+
+For long-form documentary production, use the integrated five-tool workflow documented in `VIDEO_GENERATION_PIPELINE.md`:
+
+1. Generate English narration from the approved script (for Angkor, `npm run voice:angkor`).
+2. Use YTB Edit Kit to create word-level timings, tighten pauses and generate SRT/ASS captions.
+3. Read the installed Video Shotcraft skill and adapt its shot recipes to the documentary's actual story beats. Create and review a shot plan before rendering; never use generic filler shots.
+4. Use GSAP through `src/gsap-frame.ts` for deterministic Remotion motion. Use HyperFrames for YTB Edit Kit projects and run its checks before MP4 rendering.
+5. Use Earshot for original procedural sound effects, keeping effects separate from narration and ambience.
+
+Do not call a short proof composition a finished feature-length documentary. Verify the narration duration, scene coverage, subtitles, audio mix, full MP4 decode and sampled visual quality against the requested runtime before delivery.
