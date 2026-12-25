@@ -56,11 +56,11 @@ New-Item -ItemType Directory -Force -Path $Vendor | Out-Null
 Push-Location $Root
 try {
     Write-Host "[1/5] Fetching YTB Edit Kit (skills and editing tools)..."
-    $Ytb = Clone-Sparse "https://github.com/Mohcen56/ytb-edit-kit.git" "ytb-edit-kit" @(".agents/skills", "tools")
+    $Ytb = Clone-Sparse "https://github.com/Mohcen56/ytb-edit-kit.git" "ytb-edit-kit" @(".agents/skills", ".claude/skills", "tools", "requirements.txt")
 
     Write-Host "[2/5] Fetching Video Shotcraft (shot recipes and reference implementations)..."
     $Shotcraft = Clone-Sparse "https://github.com/Vincentwei1021/video-shotcraft.git" "video-shotcraft" @(
-        "references/shots", "references/sequences", "demos/camera", "demos/data",
+        ".agents/skills", ".claude/skills", "references/shots", "references/sequences", "demos/camera", "demos/data",
         "demos/effects", "demos/interaction", "demos/opening", "demos/outro",
         "demos/rhythm", "demos/transition", "demos/typography", "demos/ui-entrance",
         "assets/lib"
@@ -100,17 +100,24 @@ try {
 
     $ShotSkill = Join-Path $AgentSkills "video-shotcraft"
     New-Item -ItemType Directory -Force -Path $ShotSkill | Out-Null
-    Copy-Item (Join-Path $Shotcraft "SKILL.md") (Join-Path $ShotSkill "SKILL.md") -Force
-    Copy-Item (Join-Path $Shotcraft "references") (Join-Path $ShotSkill "references") -Recurse -Force
-    Copy-Item (Join-Path $Shotcraft "demos") (Join-Path $ShotSkill "demos") -Recurse -Force
-    Copy-Item (Join-Path $Shotcraft "assets/lib") (Join-Path $ShotSkill "assets/lib") -Recurse -Force
+    Copy-SkillFolder (Join-Path $Shotcraft ".agents/skills") $AgentSkills
+    Copy-SkillFolder (Join-Path $Shotcraft ".claude/skills") $ClaudeSkills
 
-    $ClaudeShotSkill = Join-Path $ClaudeSkills "video-shotcraft"
-    New-Item -ItemType Directory -Force -Path $ClaudeShotSkill | Out-Null
-    Copy-Item (Join-Path $Shotcraft "SKILL.md") (Join-Path $ClaudeShotSkill "SKILL.md") -Force
-    Copy-Item (Join-Path $Shotcraft "references") (Join-Path $ClaudeShotSkill "references") -Recurse -Force
-    Copy-Item (Join-Path $Shotcraft "demos") (Join-Path $ClaudeShotSkill "demos") -Recurse -Force
-    Copy-Item (Join-Path $Shotcraft "assets/lib") (Join-Path $ClaudeShotSkill "assets/lib") -Recurse -Force
+    # Keep Shotcraft source references beside its installed skill; upstream layouts may
+    # place SKILL.md under .agents/skills rather than at repository root.
+    if (Test-Path (Join-Path $Shotcraft "references")) {
+        New-Item -ItemType Directory -Force -Path $ShotSkill | Out-Null
+        Copy-Item (Join-Path $Shotcraft "references") (Join-Path $ShotSkill "references") -Recurse -Force
+    }
+    if (Test-Path (Join-Path $Shotcraft "demos")) {
+        Copy-Item (Join-Path $Shotcraft "demos") (Join-Path $ShotSkill "demos") -Recurse -Force
+    }
+    if (Test-Path (Join-Path $Shotcraft "assets/lib")) {
+        Copy-Item (Join-Path $Shotcraft "assets/lib") (Join-Path $ShotSkill "assets/lib") -Recurse -Force
+    }
+    if (Test-Path (Join-Path $Shotcraft ".agents/skills/video-shotcraft")) {
+        Copy-SkillFolder (Join-Path $Shotcraft ".agents/skills/video-shotcraft") $ShotSkill
+    }
 
     Write-Host ""
     Write-Host "Video stack installed. Remotion remains the primary renderer."
