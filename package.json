@@ -5,7 +5,11 @@
   "scripts": {
     "render": "remotion render src/index.ts IsraelPalestine out/israel-palestine-documentary.mp4 --codec=h264 --audio-codec=aac --crf=17",
     "render:full": "remotion render src/index.ts IsraelPalestine out/israel-palestine-documentary.mp4 --codec=h264 --audio-codec=aac --crf=17",
-    "setup:video-stack": "powershell -ExecutionPolicy Bypass -File scripts/install-video-stack.ps1"
+    "setup:video-stack": "powershell -ExecutionPolicy Bypass -File scripts/install-video-stack.ps1",
+    "generator:install": "npm --prefix generator install",
+    "generator:generate": "npm --prefix generator run generate --",
+    "generator:validate": "npm --prefix generator run validate",
+    "generator:render": "npm --prefix generator run render"
   },
   "dependencies": {
     "@remotion/cli": "4.0.288",
