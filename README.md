@@ -29,3 +29,20 @@ npm run setup:video-stack
 ```
 
 Remotion remains the primary renderer for the existing 49-minute Angkor Wat documentary; HyperFrames is available for separate HTML-based sequences.
+
+
+## Core Documentary Generator
+
+The reusable engine lives in [`generator/`](generator/README.md). It is separate from legacy project-specific scripts.
+
+Install and generate a first-pass scene manifest:
+
+```powershell
+npm run generator:install
+# Put narration in generator/input/narration.txt
+npm run generator:generate -- --input input/narration.txt --title "Documentary Title" --minutes 49
+npm run generator:validate
+npm run generator:render
+```
+
+See [ENGINE_ROADMAP.md](generator/ENGINE_ROADMAP.md) for what is implemented and what remains before full automatic documentary generation.
