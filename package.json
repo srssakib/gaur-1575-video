@@ -5,7 +5,7 @@
   "scripts": {
     "render": "remotion render src/index.ts IsraelPalestine out/israel-palestine-documentary.mp4 --codec=h264 --audio-codec=aac --crf=17",
     "render:full": "remotion render src/index.ts IsraelPalestine out/israel-palestine-documentary.mp4 --codec=h264 --audio-codec=aac --crf=17",
-    "render:hyperframes": "hyperframes render"
+    "setup:video-stack": "powershell -ExecutionPolicy Bypass -File scripts/install-video-stack.ps1"
   },
   "dependencies": {
     "@remotion/cli": "4.0.288",
