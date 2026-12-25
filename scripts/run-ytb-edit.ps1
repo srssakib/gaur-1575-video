@@ -10,6 +10,8 @@ $Kit = Join-Path $Root ".local-integrations\ytb-edit-kit"
 $Project = Join-Path $Root $ProjectPath
 $Voice = (Resolve-Path $Voiceover).Path
 $Python = Get-Command python -ErrorAction Stop
+$Py = Join-Path $Root ".venv-video-tools\\Scripts\\python.exe"
+if (-not (Test-Path $Py)) { $Py = $Python.Source }
 if (-not (Test-Path (Join-Path $Kit "tools\edit_kit\new_video.py"))) {
     throw "YTB Edit Kit missing. Run npm run setup:video-stack first."
 }
