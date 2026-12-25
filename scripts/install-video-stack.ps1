@@ -67,7 +67,7 @@ try {
     )
 
     Write-Host "[3/5] Fetching HyperFrames agent skills..."
-    $HyperFrames = Clone-Sparse "https://github.com/heygen-com/hyperframes.git" "hyperframes" @(".agents/skills")
+    $HyperFrames = Clone-Sparse "https://github.com/heygen-com/hyperframes.git" "hyperframes" @(".agents/skills", ".claude/skills")
 
     Write-Host "[4/5] Installing Node dependencies (GSAP + HyperFrames CLI)..."
     npm install
@@ -96,6 +96,7 @@ try {
     Copy-SkillFolder (Join-Path $Ytb ".agents/skills") $AgentSkills
     Copy-SkillFolder (Join-Path $HyperFrames ".agents/skills") $AgentSkills
     Copy-SkillFolder (Join-Path $Ytb ".claude/skills") $ClaudeSkills
+    Copy-SkillFolder (Join-Path $HyperFrames ".claude/skills") $ClaudeSkills
 
     $ShotSkill = Join-Path $AgentSkills "video-shotcraft"
     New-Item -ItemType Directory -Force -Path $ShotSkill | Out-Null
@@ -103,6 +104,13 @@ try {
     Copy-Item (Join-Path $Shotcraft "references") (Join-Path $ShotSkill "references") -Recurse -Force
     Copy-Item (Join-Path $Shotcraft "demos") (Join-Path $ShotSkill "demos") -Recurse -Force
     Copy-Item (Join-Path $Shotcraft "assets/lib") (Join-Path $ShotSkill "assets/lib") -Recurse -Force
+
+    $ClaudeShotSkill = Join-Path $ClaudeSkills "video-shotcraft"
+    New-Item -ItemType Directory -Force -Path $ClaudeShotSkill | Out-Null
+    Copy-Item (Join-Path $Shotcraft "SKILL.md") (Join-Path $ClaudeShotSkill "SKILL.md") -Force
+    Copy-Item (Join-Path $Shotcraft "references") (Join-Path $ClaudeShotSkill "references") -Recurse -Force
+    Copy-Item (Join-Path $Shotcraft "demos") (Join-Path $ClaudeShotSkill "demos") -Recurse -Force
+    Copy-Item (Join-Path $Shotcraft "assets/lib") (Join-Path $ClaudeShotSkill "assets/lib") -Recurse -Force
 
     Write-Host ""
     Write-Host "Video stack installed. Remotion remains the primary renderer."
