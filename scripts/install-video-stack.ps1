@@ -84,8 +84,8 @@ try {
         & $Py -m pip install --upgrade pip
         & $Py -m pip install --no-cache-dir -r (Join-Path $Ytb "requirements.txt")
         if ($LASTEXITCODE -ne 0) { throw "YTB Edit Kit Python dependencies failed." }
-        & $Py -m pip install --no-cache-dir "earshot @ git+https://github.com/Leonxlnx/earshot"
-        if ($LASTEXITCODE -ne 0) { throw "Earshot installation failed." }
+        & $Py -m pip install --no-cache-dir "earshot @ git+https://github.com/Leonxlnx/earshot" edge-tts
+        if ($LASTEXITCODE -ne 0) { throw "Earshot or Edge TTS installation failed." }
     } else {
         Write-Host "Skipping Python transcription and Earshot installation as requested."
     }
