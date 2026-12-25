@@ -1,30 +1,18 @@
-# Documentary Studio — Editor UI
+# Documentary Studio — Main Editor
 
-A local-first documentary editing workspace prototype in plain HTML/CSS/JavaScript. No build step or subscription is required.
+Open `index.html` in a modern desktop browser (or serve the repository folder locally).
 
-## Open
-Open `index.html` in a modern desktop browser. This is an editor UI prototype, not yet a full nonlinear video renderer.
+## Editing
+- Import video, audio and image assets by browsing or drag-and-drop.
+- Seven independent tracks: Video, B-roll, Graphics, Voiceover, Music, SFX and Subtitles.
+- Add media to the timeline, add title/graphic cards with **+ Scene**, and double-click the Graphics or Subtitles lane to create a clip at that time.
+- Drag clips to move them between times/tracks; drag the gold handles to trim. The Inspector edits timing, source in-point, track, volume, title text and captions.
+- Split at playhead, delete, zoom, seek and play/pause. Space toggles playback, S splits, Delete removes a selected clip, and arrow keys move one frame.
+- Video/image preview and audio playback are synchronized to the timeline playhead. Captions appear over the monitor.
+- Save stores the edit decision list in browser local storage. Export downloads the project JSON and a 60-fps render manifest.
 
-## Available now
-- Import video, audio and image files into a media bin (drag/drop or browse).
-- Add scene cards and media clips to a multi-track timeline.
-- Select clips and edit name, on-screen text, notes, start, duration and track.
-- Split a selected clip at the playhead, delete clips, reorder by dragging clips.
-- Preview monitor, playhead controls and timeline zoom.
-- Save project metadata to browser local storage and export a portable project JSON.
+## Project interchange
+The `.documentary.json` file contains a frame-rate-locked project model (1920×1080, 60 fps), media metadata and track/clip timing. Original media files are not embedded; keep them separately and re-import them after opening a project.
 
-## Current limitations
-- Browser object URLs are session-only; imported media must be re-linked after a browser restart.
-- Playback currently advances the timeline playhead; it does not yet composite all media tracks into a real-time video preview.
-- MP4 rendering, effects processing, frame-accurate audio mixing, waveform display, subtitle renderer and full undo/redo are not implemented yet.
-- Project JSON is an editing manifest, not a rendered video.
-
-## Planned integration
-- Remotion: final frame-accurate 60 FPS renderer.
-- GSAP: motion graphics and keyframed animation.
-- HyperFrames: additional composition/render pipeline.
-- Video Shotcraft: shot planning and visual asset orchestration.
-- YTB-Editit: editing workflow utilities.
-- Earshot: audio and voice processing.
-
-The editor UI is the first tangible application layer. The next milestones are media relinking, actual synchronized preview, renderer adapter, audio/caption tracks, and export validation.
+## Current boundary
+This is the working browser editor and edit-decision-list stage. It does **not yet** encode a final MP4, package media into a portable project, provide GPU effects, or render the five upstream tools' pipelines as a single export. The exported render manifest is the stable hand-off contract for the next Remotion/HyperFrames render integration.
