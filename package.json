@@ -10,7 +10,7 @@
     "generator:generate": "npm --prefix generator run generate --",
     "generator:validate": "npm --prefix generator run validate",
     "generator:render": "npm --prefix generator run render",
-    "editor:render": "tsx generator/src/render-project.ts"
+    "editor:render": "npm --prefix generator run render-project --"
   },
   "dependencies": {
     "@remotion/cli": "4.0.288",
