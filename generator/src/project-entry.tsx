@@ -1,0 +1,10 @@
+import React from "react";
+import fs from "node:fs";
+import path from "node:path";
+import {registerRoot,Composition} from "remotion";
+import {EditorProjectSchema} from "./project-schema.js";
+import {EditorProjectComposition,projectDurationFrames} from "./project-renderer.js";
+const file=path.resolve(process.cwd(),"generator/output/editor-project.json");
+const project=EditorProjectSchema.parse(JSON.parse(fs.readFileSync(file,"utf8")));
+const Root:React.FC=()=> <Composition id="DocumentaryStudio" component={EditorProjectComposition} durationInFrames={projectDurationFrames(project)} fps={project.settings.fps} width={project.settings.width} height={project.settings.height} defaultProps={{project}} />;
+registerRoot(Root);
