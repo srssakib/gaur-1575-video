@@ -28,4 +28,4 @@ export const EditorProjectComposition: React.FC<{project:EditorProject}> = ({pro
     {captions.map(c=><Sequence key={c.id} from={Math.round(c.start*fps)} durationInFrames={Math.max(1,Math.round(c.duration*fps))}><AbsoluteFill style={{justifyContent:"flex-end",alignItems:"center",paddingBottom:95}}><div style={{fontSize:38,fontWeight:700,color:"white",background:"#000b",padding:"12px 24px",textAlign:"center"}}>{c.caption||c.headline}</div></AbsoluteFill></Sequence>)}
   </AbsoluteFill>;
 };
-export function projectDurationFrames(project:EditorProject){return Math.max(1,Math.ceil(Math.max(1,...project.clips.map(c=>c.start+c.duration))*project.settings.fps);}
+export function projectDurationFrames(project:EditorProject){return Math.max(1,Math.ceil(Math.max(1,...project.clips.map(c=>c.start+c.duration))*project.settings.fps));}
