@@ -7,7 +7,8 @@
     "generate": "tsx src/cli.ts",
     "validate": "tsx src/cli.ts validate",
     "render": "tsx src/cli.ts render",
-    "dev": "tsx src/cli.ts render --preview"
+    "dev": "tsx src/cli.ts render --preview",
+    "render-project": "tsx src/render-project.ts"
   },
   "dependencies": {
     "@remotion/cli": "4.0.288",
