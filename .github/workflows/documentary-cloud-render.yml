@@ -1,0 +1,42 @@
+name: Cloud Render Documentary Studio
+on:
+  workflow_dispatch:
+    inputs:
+      project_path:
+        description: "Committed project JSON path"
+        required: true
+        default: "generator/output/editor-project.json"
+      output_name:
+        description: "MP4 output filename"
+        required: true
+        default: "documentary-studio.mp4"
+permissions:
+  contents: read
+  actions: read
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - name: Checkout project and media
+        uses: actions/checkout@v4
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: generator/package.json
+      - name: Install renderer
+        working-directory: generator
+        run: npm install
+      - name: Render MP4 in cloud
+        run: |
+          mkdir -p generator/output
+          npx --prefix generator tsx generator/src/render-project.ts "${{ inputs.project_path }}" "generator/output/${{ inputs.output_name }}"
+      - name: Upload MP4
+        uses: actions/upload-artifact@v4
+        with:
+          name: documentary-studio-render
+          path: generator/output/${{ inputs.output_name }}
+          if-no-files-found: error
+          retention-days: 7
